@@ -1,0 +1,14 @@
+GBM sigma wrong by 0.5%: caught 0/10
+GBM sigma wrong by 1.0%: caught 10/10
+GBM sigma wrong by 2.0%: caught 10/10
+GBM sigma wrong by 5.0%: caught 10/10
+GBM sigma wrong by 10.0%: caught 10/10
+GBM sigma wrong by 20.0%: caught 10/10
+GBM sigma wrong by 40.0%: caught 10/10
+GBM mu wrong by 0.5%: caught 0/10
+GBM mu wrong by 1.0%: caught 0/10
+GBM mu wrong by 2.0%: caught 0/10
+GBM mu wrong by 5.0%: caught 1/10
+GBM mu wrong by 10.0%: caught 10/10
+GBM mu wrong by 20.0%: caught 10/10
+GBM mu wrong by 40.0%: caught 10/10

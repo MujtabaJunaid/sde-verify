@@ -1,0 +1,21 @@
+clean TwoAsset     log_euler                 pass    pass    pass    
+clean CEV          euler                     pass    pass    pass    
+clean CEV          milstein                  pass    pass    pass    
+clean VasicekJump  euler                     pass    pass    pass    
+buggy TwoAsset     corr_squared              FLAG    pass    pass    path cov A,B
+buggy TwoAsset     same_noise                FLAG    pass    pass    path cov A,B
+buggy TwoAsset     vols_swapped              FLAG    pass    FLAG    path cov B,B
+buggy TwoAsset     cross_ito                 FLAG    FLAG    FLAG    path drift B
+buggy CEV          beta_halved               FLAG    pass    FLAG    path cov S,S
+buggy CEV          beta_minus_1              FLAG    pass    FLAG    path cov S,S
+buggy CEV          milstein_no_dt            FLAG    FLAG    FLAG    path drift S
+buggy CEV          abs_noise                 FLAG    FLAG    FLAG    path drift S
+buggy VasicekJump  jump_mean_only            FLAG    pass    FLAG    local dx*dx*dx*dx
+buggy VasicekJump  multiplicative            FLAG    FLAG    FLAG    local dx*dx*dx*dx
+buggy VasicekJump  extra_compensator         FLAG    FLAG    FLAG    path drift x
+buggy VasicekJump  shared_key                FLAG    pass    FLAG    path cov x,x
+buggy VasicekJump  one_jump_for_all          FLAG    FLAG    FLAG    local dx*dx*dx*dx
+buggy TwoAsset     key_used_twice            FLAG    FLAG    FLAG    path neighbour memory A->A
+buggy CEV          key_used_twice            FLAG    FLAG    FLAG    path neighbour memory S->S
+clean: flagged by verifier 0/4, terminal mean 0/4, mean+std 0/4
+buggy: flagged by verifier 15/15, terminal mean 8/15, mean+std 13/15

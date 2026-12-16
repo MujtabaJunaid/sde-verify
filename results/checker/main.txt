@@ -1,0 +1,44 @@
+clean GBM          euler                     pass    pass    pass    
+clean GBM          exact                     pass    pass    pass    
+clean GBM          milstein                  pass    pass    pass    
+clean GBM          heun_fixed                pass    pass    pass    
+clean OU           euler                     pass    pass    pass    
+clean OU           exact                     pass    pass    pass    
+clean CIR          full_truncation           pass    pass    pass    
+clean CIR          milstein                  pass    pass    pass    
+clean Heston       euler                     pass    pass    pass    
+clean Heston       log_euler                 pass    pass    pass    
+clean Merton       poisson                   pass    pass    pass    
+clean Merton       bernoulli                 pass    pass    pass    
+buggy GBM          no_ito_term               FLAG    FLAG    FLAG    path drift S
+buggy GBM          ito_sign                  FLAG    FLAG    FLAG    path drift S
+buggy GBM          ito_no_half               FLAG    FLAG    FLAG    path drift S
+buggy GBM          heun_stratonovich         FLAG    FLAG    FLAG    path drift S
+buggy GBM          dt_not_sqrt               FLAG    pass    FLAG    path cov S,S
+buggy GBM          variance_as_vol           FLAG    pass    FLAG    path cov S,S
+buggy GBM          additive_noise            FLAG    pass    FLAG    path cov S,S
+buggy GBM          uniform_noise             FLAG    pass    FLAG    path cov S,S
+buggy OU           wrong_sign                FLAG    FLAG    FLAG    path drift x
+buggy OU           no_theta                  FLAG    FLAG    FLAG    path drift x
+buggy OU           theta_not_scaled          FLAG    FLAG    FLAG    path drift x
+buggy OU           exact_var_no_2            FLAG    pass    FLAG    path cov x,x
+buggy CIR          no_sqrt                   FLAG    pass    FLAG    path cov r,r
+buggy CIR          vasicek_noise             FLAG    pass    FLAG    local dr*dr
+buggy Heston       no_correlation            FLAG    pass    FLAG    path cov S,v
+buggy Heston       rho_sign                  FLAG    pass    FLAG    path cov S,v
+buggy Heston       cholesky_no_sqrt          FLAG    pass    FLAG    path cov v,v
+buggy Heston       v_as_vol                  FLAG    FLAG    FLAG    path cov S,S
+buggy Heston       log_no_ito                FLAG    FLAG    FLAG    path drift S
+buggy Heston       volvol_no_sqrt            FLAG    pass    FLAG    path cov S,v
+buggy Merton       no_compensator            FLAG    FLAG    FLAG    path drift S
+buggy Merton       compensator_no_half_var   FLAG    FLAG    FLAG    path drift S
+buggy Merton       compensator_linear        FLAG    FLAG    FLAG    path drift S
+buggy Merton       intensity_no_dt           FLAG    FLAG    FLAG    path drift S
+buggy Merton       jump_var_as_std           FLAG    FLAG    FLAG    local dS*dS*dS*dS
+buggy Merton       jumps_not_independent     pass    pass    pass    
+buggy GBM          key_reused                FLAG    FLAG    FLAG    path neighbour memory S->S
+buggy OU           key_reused                FLAG    pass    FLAG    path memory x->x
+buggy GBM          off_by_one                FLAG    pass    pass    path last step size S
+buggy OU           off_by_one                FLAG    pass    pass    path last step size x
+clean: flagged by verifier 0/12, terminal mean 0/12, mean+std 0/12
+buggy: flagged by verifier 29/30, terminal mean 15/30, mean+std 27/30

@@ -35,7 +35,7 @@ We also ran 16 correct simulators with 12 random seeds each. No false alarms in 
 
 ## Please read this before trusting the numbers
 
-- We wrote all the bugs ourselves. Nothing here says how often LLMs make these mistakes yet.
+- We wrote all the bugs in that table ourselves. Real answers from AI models are further down.
 - The checker was improved after seeing the first set, and again after seeing the second. The only fair
   surprise score is 13 out of 15. The paper needs a fresh set.
 - It is good at catching wrong volatility (1% off is enough) and bad at catching small drift mistakes.
@@ -62,5 +62,15 @@ python -m benchmark.run main
 If you asked the questions in the Ollama desktop app instead, `python llm/from_app.py` pulls the answers
 out of a copy of its chat database.
 
-Every answer, grade and summary is in [results/models](results/models/README.md). So far that's one try per
-question on small free models, which is enough to test the setup but not to say anything about AI models in general.
+## What we found so far
+
+| Model | Right | Silently wrong | Broken |
+|---|---|---|---|
+| gpt-oss-120b | 14 | 2 | 0 |
+| llama3.2:3b | 0 | 3 | 13 |
+
+The small model mostly writes code that crashes, which is easy to notice. The big one never crashed, but
+two of its 16 simulators give wrong numbers without any warning.
+
+This is one try per question, so please don't read it as a real error rate yet. Every answer is in
+[results/models](results/models/README.md), and [results/LOG.md](results/LOG.md) tells you how each run went.

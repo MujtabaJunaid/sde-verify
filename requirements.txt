@@ -1,0 +1,5 @@
+jax
+sympy
+scipy
+numpy
+pytest

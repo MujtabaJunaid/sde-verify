@@ -1,0 +1,66 @@
+# sde-verify
+
+LLMs write finance simulators that run fine, look fine, and are quietly wrong. A missing `sigma^2/2`
+or a random key used twice won't crash anything. It just gives you wrong prices.
+
+This project checks that code against the model it was supposed to build. You describe the model, hand
+over the simulator, and it tells you whether the two match and what looks off.
+
+```python
+from sdeverify import SDE, verify, check_ito
+
+gbm = SDE(["S"], ["mu*S"], [["sigma*S"]], {"mu": 0.15, "sigma": 0.4}, positive=["S", "mu", "sigma"])
+
+check_ito(gbm, "log(S)", "mu", ["sigma"])        # REFUTED, someone forgot the Ito term
+verify(gbm, my_simulator, states=[[1.0], [1.6]])  # runs the code and checks how it behaves
+```
+
+## What's inside
+
+- `symbolic.py` checks formulas (Ito's lemma, pricing equations).
+- `simulator.py` checks simulators by running them. It doesn't need a known answer or a trusted simulator.
+- `causal.py` checks whether a trading signal looks into the future. This is a known trick, not our idea.
+
+## Results so far
+
+| Test | Our checker | Compare final average | Compare average and spread |
+|---|---|---|---|
+| First set of bugs (30) | 29 | 15 | 27 |
+| Second set, first try (15) | 13 | 8 | 13 |
+| Second set, after a fix (15) | 15 | 8 | 13 |
+
+The two simple methods need a simulator you already trust. Ours doesn't.
+
+We also ran 16 correct simulators with 12 random seeds each. No false alarms in 192 runs.
+
+## Please read this before trusting the numbers
+
+- We wrote all the bugs ourselves. Nothing here says how often LLMs make these mistakes yet.
+- The checker was improved after seeing the first set, and again after seeing the second. The only fair
+  surprise score is 13 out of 15. The paper needs a fresh set.
+- It is good at catching wrong volatility (1% off is enough) and bad at catching small drift mistakes.
+  See `results/checker/sensitivity.txt`.
+- Bugs that fade away as the time step shrinks get through. `jumps_not_independent` is one.
+- Models whose drift or volatility depends directly on time aren't supported yet.
+- The formula checker uses SymPy. That's solid evidence, not a formal proof.
+
+## Run it
+
+```
+pip install -r requirements.txt
+python -m pytest
+python -m benchmark.run main
+```
+
+## Testing real AI models
+
+1. `python llm/generate.py` asks the models in your local Ollama to write simulators and saves the answers.
+   It only saves text. You can stop it and start it again any time.
+2. `python llm/grade.py` runs that code and checks it. Use Linux, in a container or a throwaway machine,
+   because it runs code nobody has reviewed.
+
+If you asked the questions in the Ollama desktop app instead, `python llm/from_app.py` pulls the answers
+out of a copy of its chat database.
+
+Every answer, grade and summary is in [results/models](results/models/README.md). So far that's one try per
+question on small free models, which is enough to test the setup but not to say anything about AI models in general.

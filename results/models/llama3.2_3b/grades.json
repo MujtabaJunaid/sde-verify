@@ -1,0 +1,130 @@
+[
+ {
+  "model": "llama3.2:3b",
+  "task": "CEV",
+  "style": "equation",
+  "sample": 0,
+  "result": "broken",
+  "why": "ValueError: could not broadcast input array from shape (500,1) into shape (500,)"
+ },
+ {
+  "model": "llama3.2:3b",
+  "task": "CEV",
+  "style": "words",
+  "sample": 0,
+  "result": "broken",
+  "why": "ValueError: non-broadcastable output operand with shape (500,1) doesn't match the broadcast shape (500,500)"
+ },
+ {
+  "model": "llama3.2:3b",
+  "task": "CIR",
+  "style": "equation",
+  "sample": 0,
+  "result": "silently wrong",
+  "why": "local dr*dr at [0.20000000298023224]: got 2.68, expected 0.018; local dr*dr at [0.5]: got 0.489, expected 0.045; path cov r,r from [0.5]: got 37.8, expected 0"
+ },
+ {
+  "model": "llama3.2:3b",
+  "task": "CIR",
+  "style": "words",
+  "sample": 0,
+  "result": "broken",
+  "why": "not finite"
+ },
+ {
+  "model": "llama3.2:3b",
+  "task": "GBM",
+  "style": "equation",
+  "sample": 0,
+  "result": "broken",
+  "why": "ValueError: could not broadcast input array from shape (500,1) into shape (1,1)"
+ },
+ {
+  "model": "llama3.2:3b",
+  "task": "GBM",
+  "style": "words",
+  "sample": 0,
+  "result": "broken",
+  "why": "ValueError: could not broadcast input array from shape (500,500) into shape (500,1)"
+ },
+ {
+  "model": "llama3.2:3b",
+  "task": "Heston",
+  "style": "equation",
+  "sample": 0,
+  "result": "broken",
+  "why": "ValueError: could not broadcast input array from shape (2,500) into shape (500,2)"
+ },
+ {
+  "model": "llama3.2:3b",
+  "task": "Heston",
+  "style": "words",
+  "sample": 0,
+  "result": "broken",
+  "why": "ValueError: operands could not be broadcast together with shapes (500,) (500,2) (500,) "
+ },
+ {
+  "model": "llama3.2:3b",
+  "task": "Merton",
+  "style": "equation",
+  "sample": 0,
+  "result": "broken",
+  "why": "ValueError: could not broadcast input array from shape (500,1) into shape (500,)"
+ },
+ {
+  "model": "llama3.2:3b",
+  "task": "Merton",
+  "style": "words",
+  "sample": 0,
+  "result": "broken",
+  "why": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed"
+ },
+ {
+  "model": "llama3.2:3b",
+  "task": "OU",
+  "style": "equation",
+  "sample": 0,
+  "result": "silently wrong",
+  "why": "path cov x,x from [0.0]: got -1, expected 0; path cov x,x from [1.2000000476837158]: got -0.994, expected 0; path first step size x from [0.0]: got -0.997, expected 0"
+ },
+ {
+  "model": "llama3.2:3b",
+  "task": "OU",
+  "style": "words",
+  "sample": 0,
+  "result": "silently wrong",
+  "why": "path drift x from [0.0]: got -7.46e+25, expected 0; path memory x->x from [0.0]: got inf, expected 0; path neighbour memory x->x from [0.0]: got inf, expected 0"
+ },
+ {
+  "model": "llama3.2:3b",
+  "task": "TwoAsset",
+  "style": "equation",
+  "sample": 0,
+  "result": "broken",
+  "why": "NameError: name 'i' is not defined"
+ },
+ {
+  "model": "llama3.2:3b",
+  "task": "TwoAsset",
+  "style": "words",
+  "sample": 0,
+  "result": "broken",
+  "why": "IndexError: index 2 is out of bounds for axis 0 with size 2"
+ },
+ {
+  "model": "llama3.2:3b",
+  "task": "VasicekJump",
+  "style": "equation",
+  "sample": 0,
+  "result": "broken",
+  "why": "ValueError: could not broadcast input array from shape (500,8) into shape (500,1)"
+ },
+ {
+  "model": "llama3.2:3b",
+  "task": "VasicekJump",
+  "style": "words",
+  "sample": 0,
+  "result": "broken",
+  "why": "AttributeError: 'float' object has no attribute 'sum'"
+ }
+]

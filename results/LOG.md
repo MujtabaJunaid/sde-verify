@@ -24,7 +24,8 @@ right. With one try per question we can't say yet if that's the wording or just 
 
 We compared a fingerprint (SHA-256) of each answer on the page and in our file, so the copies are exact.
 One answer (OU, equations) got cut off while we were copying it, so we asked that question again and kept
-the second answer.
+the second answer. We later turned the steps we used on that page into `llm/groq_page.py`, and tried it on
+one question to make sure it works. That extra answer isn't part of the results.
 
 ## 16 Dec 2026, qwen3.5:4b: stopped, not graded
 

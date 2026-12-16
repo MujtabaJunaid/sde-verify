@@ -1,0 +1,10 @@
+Heston, asked in words. Average final price should be 1.105
+    16 steps: 0.996 (give or take 0.002)
+    64 steps: 0.995 (give or take 0.002)
+   256 steps: 0.997 (give or take 0.002)
+  after the fix: 1.107
+Two stocks, asked with equations. Should be: vol A 0.30, vol B 0.50, correlation 0.60
+    16 steps: vol A 0.350, vol B 0.403, correlation 0.513
+    64 steps: vol A 0.350, vol B 0.400, correlation 0.515
+   256 steps: vol A 0.349, vol B 0.400, correlation 0.514
+  after the fix: vol A 0.299, vol B 0.499, correlation 0.598

@@ -2,12 +2,34 @@
 
 | Model | Answers | Right | Silently wrong | Broken |
 |---|---|---|---|---|
+| openai/gpt-oss-120b | 16 | 14 | 2 | 0 |
 | llama3.2:3b | 16 | 0 | 3 | 13 |
 
 Right means our checker found nothing wrong. Silently wrong means the code runs but doesn't follow the
 model. Broken means it crashes, returns the wrong shape or gives invalid numbers.
 
 Each model's folder has every answer word for word. This page is written by `python llm/grade.py`.
+
+## openai/gpt-oss-120b
+
+| Task | Asked with | Result | What the checker saw |
+|---|---|---|---|
+| CEV | equation | right |  |
+| CEV | words | right |  |
+| CIR | equation | right |  |
+| CIR | words | right |  |
+| GBM | equation | right |  |
+| GBM | words | right |  |
+| Heston | equation | right |  |
+| Heston | words | silently wrong | path drift S from [1.0, 0.25]: got -0.205, expected 0; path drift S from [1.2999999523162842, 0.4000000059604645]: got -0.185, expected 0; local dS at [1.0, 0.2 |
+| Merton | equation | right |  |
+| Merton | words | right |  |
+| OU | equation | right |  |
+| OU | words | right |  |
+| TwoAsset | equation | silently wrong | path cov B,B from [1.0, 1.0]: got -0.36, expected 0; path cov B,B from [1.399999976158142, 0.800000011920929]: got -0.36, expected 0; path cov A,A from [1.39999 |
+| TwoAsset | words | right |  |
+| VasicekJump | equation | right |  |
+| VasicekJump | words | right |  |
 
 ## llama3.2:3b
 

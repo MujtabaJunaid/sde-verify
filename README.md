@@ -56,11 +56,16 @@ python -m benchmark.run main
 
 1. `python llm/generate.py` asks the models in your local Ollama to write simulators and saves the answers.
    It only saves text. You can stop it and start it again any time.
+   On Windows you can double-click `start.bat` instead.
 2. `python llm/grade.py` runs that code and checks it. Use Linux, in a container or a throwaway machine,
    because it runs code nobody has reviewed.
 
 If you asked the questions in the Ollama desktop app instead, `python llm/from_app.py` pulls the answers
 out of a copy of its chat database.
+
+For big models we used Groq's free playground page. `python llm/groq_page.py script` gives you a script to
+paste into that page, and `python llm/groq_page.py save` stores the answers. You never put an API key in
+a file.
 
 ## What we found so far
 
@@ -74,3 +79,5 @@ two of its 16 simulators give wrong numbers without any warning.
 
 This is one try per question, so please don't read it as a real error rate yet. Every answer is in
 [results/models](results/models/README.md), and [results/LOG.md](results/LOG.md) tells you how each run went.
+
+The paper plan and notes on related work are in [docs/PLAN.md](docs/PLAN.md).

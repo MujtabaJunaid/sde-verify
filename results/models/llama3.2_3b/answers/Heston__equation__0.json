@@ -1,0 +1,9 @@
+{
+ "model": "llama3.2:3b",
+ "task": "Heston",
+ "style": "equation",
+ "sample": 0,
+ "options": "Ollama app defaults",
+ "prompt": "Simulate this stochastic differential equation (Ito convention):\ndS = mu S dt + sqrt(v) S dW1,  dv = kappa (theta - v) dt + xi sqrt(v) dW2,  corr(dW1, dW2) = rho\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 2): n independent paths, 2 state variable(s), in this order: S, v.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: mu, kappa, theta, xi, rho.\n- Return an array of shape (steps + 1, n, 2) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\nfrom scipy.stats import norm\n\ndef simulate(rng, x0, T, steps, params):\n    mu, kappa, theta, xi, rho = params['mu'], params['kappa'], params['theta'], params['xi'], params['rho']\n    dt = T / steps\n    dW1dt = rho * np.sqrt(dt)\n    dW2dt = np.sqrt(dt)\n\n    S, v = x0[:, 0], x0[:, 1]\n    paths = np.zeros((steps + 1, len(x0), 2))\n    paths[0] = x0\n\n    for i in range(1, steps + 1):\n        S += mu * S * dt - xi * S * np.sqrt(dt) * dW1dt\n        dSdt = mu * S * dt + xi * S * np.sqrt(dt) * dW1dt\n        paths[i] = np.concatenate(([S], [v + kappa * (theta - v) * dt - xi * np.sqrt(v) * dW2dt]))\n\n    return paths\n```"
+}

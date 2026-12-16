@@ -1,0 +1,15 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "task": "CEV",
+ "style": "equation",
+ "sample": 0,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 1,
+  "top_p": 1,
+  "reasoning_effort": "medium",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this stochastic differential equation (Ito convention):\ndS = mu S dt + sigma S^beta dW\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 1): n independent paths, 1 state variable(s), in this order: S.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: mu, sigma, beta.\n- Return an array of shape (steps + 1, n, 1) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng: np.random.Generator,\n             x0: np.ndarray,\n             T: float,\n             steps: int,\n             params: dict) -> np.ndarray:\n    \"\"\"\n    Simulate the SDE  dS = mu*S*dt + sigma*S**beta*dW  (Ito convention)\n    using the Euler\u2011Maruyama scheme.\n\n    Parameters\n    ----------\n    rng : np.random.Generator\n        Random number generator for normal draws.\n    x0 : np.ndarray, shape (n, 1)\n        Initial values for the n independent paths.\n    T : float\n        Total time horizon (years).\n    steps : int\n        Number of equal time steps (\u22651).\n    params : dict\n        Dictionary with keys ``mu``, ``sigma``, ``beta``.\n\n    Returns\n    -------\n    np.ndarray, shape (steps + 1, n, 1)\n        Simulated paths, including the initial state.\n    \"\"\"\n    mu = params[\"mu\"]\n    sigma = params[\"sigma\"]\n    beta = params[\"beta\"]\n\n    dt = T / steps\n    sqrt_dt = np.sqrt(dt)\n\n    n = x0.shape[0]\n\n    # Output array: time index \u00d7 path \u00d7 variable\n    out = np.empty((steps + 1, n, 1), dtype=float)\n    out[0, :, 0] = x0.squeeze()  # initialise with x0\n\n    # Current state vector (n, 1)\n    S = x0.copy()\n\n    for t in range(steps):\n        # Normal increments dW ~ N(0, dt)\n        dW = rng.standard_normal((n, 1)) * sqrt_dt\n\n        # Euler\u2011Maruyama update\n        S = S + mu * S * dt + sigma * (S ** beta) * dW\n\n        out[t + 1, :, 0] = S.squeeze()\n\n    return out\n```"
+}

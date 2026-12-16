@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Keep API keys and passwords off GitHub
+.env
+.env.*

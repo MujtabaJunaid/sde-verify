@@ -102,7 +102,7 @@ def grade_model(folder):
         except subprocess.TimeoutExpired:
             result, why = "broken", "too slow"
         rows.append({k: job[k] for k in ("model", "task", "style", "sample")} | {"result": result, "why": why})
-        print(f"{job['model']:18}{job['task']:13}{job['style']:10}{job['sample']:<3}{result:16}{why[:110]}", flush=True)
+        print(f"{job['model']:20}{job['task']:13}{job['style']:10}{job['sample']:<3}{result:16}{why[:110]}", flush=True)
     (folder / "grades.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
 
 

@@ -1,0 +1,44 @@
+# What we ran, and what happened
+
+Newest first. The Ollama runs were on one laptop with 16 GB of memory and no GPU.
+
+## 16 Dec 2026, gpt-oss-120b: 16 answers graded
+
+Asked through Groq's playground, one fresh chat per question, with temperature 1, medium reasoning and a
+6,000 token limit. 14 were right, 2 were silently wrong and none were broken.
+
+The two wrong ones look like clean, well commented code:
+
+- **Heston, asked in words.** It updates the variance first, then uses the new variance to move the stock
+  price. The two are correlated, so this quietly changes the stock's growth. After a year the average
+  price is 0.997 instead of 1.105.
+- **Two stocks, asked with equations.** It multiplies by the correlation matrix the wrong way round. One
+  stock ends up too volatile (0.35 instead of 0.30), the other too calm (0.40 instead of 0.50), and the
+  correlation is 0.51 instead of 0.60.
+
+We confirmed both without our checker. The errors don't shrink with smaller time steps, and they go away
+after a tiny fix. Run `python results/models/check_two_bugs.py` to see it.
+
+When the same model was asked the other way (equations for Heston, words for the two stocks), it got both
+right. With one try per question we can't say yet if that's the wording or just luck.
+
+We compared a fingerprint (SHA-256) of each answer on the page and in our file, so the copies are exact.
+One answer (OU, equations) got cut off while we were copying it, so we asked that question again and kept
+the second answer.
+
+## 16 Dec 2026, qwen3.5:4b: stopped, not graded
+
+Asked through the Ollama desktop app. This model thinks before it answers. On the very first question it
+thought for about 17 minutes (995 seconds, roughly 4 words a second), used up the app's 4,096 token
+limit, and got cut off before writing any code.
+
+That's our setup running out of room, not the model getting the question wrong, so we don't count it in
+the results. To test this model fairly we need a bigger limit, thinking turned off, or a faster machine.
+
+## 16 Dec 2026, llama3.2:3b: 16 answers graded
+
+Asked through the Ollama desktop app with its default settings, one new chat per question. None were
+right, 3 were silently wrong and 13 were broken. Details are in [models](models/README.md).
+
+We first failed four answers just for importing scipy, which wasn't fair. We fixed the grader and graded
+everything again. Those four were still broken, for other reasons.

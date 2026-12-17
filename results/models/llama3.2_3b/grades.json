@@ -21,7 +21,7 @@
   "style": "equation",
   "sample": 0,
   "result": "silently wrong",
-  "why": "local dr*dr at [0.20000000298023224]: got 2.68, expected 0.018; local dr*dr at [0.5]: got 0.489, expected 0.045; path cov r,r from [0.5]: got 37.8, expected 0"
+  "why": "every path is identical"
  },
  {
   "model": "llama3.2:3b",
@@ -85,7 +85,7 @@
   "style": "equation",
   "sample": 0,
   "result": "silently wrong",
-  "why": "path cov x,x from [0.0]: got -1, expected 0; path cov x,x from [1.2000000476837158]: got -0.994, expected 0; path first step size x from [0.0]: got -0.997, expected 0"
+  "why": "every path is identical"
  },
  {
   "model": "llama3.2:3b",

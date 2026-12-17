@@ -1,0 +1,15 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "task": "CIR",
+ "style": "words",
+ "sample": 8,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 1,
+  "top_p": 1,
+  "reasoning_effort": "medium",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this model:\nAn interest rate r that gets pulled back towards theta at speed kappa. Its random noise has size xi times the square root of the current rate. The rate should not cause errors if it touches zero.\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 1): n independent paths, 1 state variable(s), in this order: r.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: kappa, theta, xi.\n- Return an array of shape (steps + 1, n, 1) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng: np.random.Generator,\n             x0: np.ndarray,\n             T: float,\n             steps: int,\n             params: dict) -> np.ndarray:\n    \"\"\"\n    Simulate the CIR-type process\n        dr = kappa*(theta - r)*dt + xi*sqrt(r)*dW\n    with a simple full\u2011truncation Euler scheme that preserves non\u2011negativity.\n\n    Parameters\n    ----------\n    rng : np.random.Generator\n        Random number generator used for the Brownian increments.\n    x0 : np.ndarray, shape (n, 1)\n        Initial values for the n independent paths.\n    T : float\n        Total time horizon (years).\n    steps : int\n        Number of equal time steps (>=1).\n    params : dict\n        Dictionary with keys ``kappa``, ``theta`` and ``xi`` (all scalars).\n\n    Returns\n    -------\n    out : np.ndarray, shape (steps + 1, n, 1)\n        Simulated paths, including the initial state.\n    \"\"\"\n    # Unpack parameters\n    kappa = params[\"kappa\"]\n    theta = params[\"theta\"]\n    xi    = params[\"xi\"]\n\n    dt = T / steps\n    sqrt_dt = np.sqrt(dt)\n\n    # Ensure input shape (n, 1)\n    r = x0.reshape(-1, 1).astype(np.float64)   # current state, shape (n,1)\n    n = r.shape[0]\n\n    # Allocate output array\n    out = np.empty((steps + 1, n, 1), dtype=np.float64)\n    out[0, :, 0] = r[:, 0]\n\n    for i in range(1, steps + 1):\n        # Brownian increments\n        dW = rng.standard_normal((n, 1))\n\n        # Full\u2011truncation Euler update\n        drift = kappa * (theta - r) * dt\n        diffusion = xi * np.sqrt(np.maximum(r, 0.0)) * sqrt_dt * dW\n        r = r + drift + diffusion\n\n        # Enforce non\u2011negativity\n        r = np.maximum(r, 0.0)\n\n        out[i, :, 0] = r[:, 0]\n\n    return out\n```"
+}

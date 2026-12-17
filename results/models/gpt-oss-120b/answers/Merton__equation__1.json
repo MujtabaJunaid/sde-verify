@@ -1,0 +1,15 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "task": "Merton",
+ "style": "equation",
+ "sample": 1,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 1,
+  "top_p": 1,
+  "reasoning_effort": "medium",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this stochastic differential equation (Ito convention):\ndS/S = (mu - lam * k) dt + sigma dW + (exp(Z) - 1) dN,  N is Poisson with intensity lam per year, Z is Normal with mean m and standard deviation delta, k = E[exp(Z) - 1]\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 1): n independent paths, 1 state variable(s), in this order: S.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: mu, sigma, lam, m, delta.\n- Return an array of shape (steps + 1, n, 1) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng, x0, T, steps, params):\n    \"\"\"\n    Simulate the SDE\n        dS/S = (mu - lam * k) dt + sigma dW + (exp(Z) - 1) dN\n    with Ito interpretation.\n\n    Parameters\n    ----------\n    rng : np.random.Generator\n        Random number generator.\n    x0 : np.ndarray, shape (n, 1)\n        Initial values for the n independent paths.\n    T : float\n        Total time (years).\n    steps : int\n        Number of equal time steps.\n    params : dict\n        Dictionary with keys: mu, sigma, lam, m, delta.\n\n    Returns\n    -------\n    traj : np.ndarray, shape (steps+1, n, 1)\n        Simulated paths, including the initial state.\n    \"\"\"\n    mu = params[\"mu\"]\n    sigma = params[\"sigma\"]\n    lam = params[\"lam\"]\n    m = params[\"m\"]\n    delta = params[\"delta\"]\n\n    # expectation of (exp(Z)-1)\n    k = np.exp(m + 0.5 * delta ** 2) - 1.0\n\n    dt = T / steps\n    sqrt_dt = np.sqrt(dt)\n\n    n = x0.shape[0]\n    # allocate output array\n    traj = np.empty((steps + 1, n, 1), dtype=np.float64)\n    traj[0, :, 0] = x0[:, 0]\n\n    S = x0[:, 0].copy()  # current values, shape (n,)\n\n    for i in range(1, steps + 1):\n        # Brownian increment\n        dW = rng.normal(loc=0.0, scale=1.0, size=n)\n\n        # Poisson jumps count in this interval\n        jumps = rng.poisson(lam=lam * dt, size=n)\n\n        # Sum of jump sizes Z (normal) for each path\n        # When jumps == 0, mean=0, std=0 \u2192 sum_Z = 0\n        sum_Z = rng.normal(loc=jumps * m,\n                           scale=np.sqrt(jumps) * delta)\n\n        # Multiplicative factors\n        drift_factor = np.exp((mu - lam * k) * dt)\n        diffusion_factor = np.exp(sigma * sqrt_dt * dW)\n        jump_factor = np.exp(sum_Z)\n\n        # Update S\n        S = S * drift_factor * diffusion_factor * jump_factor\n\n        traj[i, :, 0] = S\n\n    return traj\n```"
+}

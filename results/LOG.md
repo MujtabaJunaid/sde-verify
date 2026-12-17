@@ -2,6 +2,34 @@
 
 Newest first. The Ollama runs were on one laptop with 16 GB of memory and no GPU.
 
+## 17 Dec 2026, gpt-oss-120b: 151 answers graded, 9 to go
+
+We're asking all 16 questions 10 times each, with the same settings as before. So far 143 are right, 8 are
+silently wrong and none crashed. That's 5.3% wrong. With this many answers the real rate could be anywhere
+from about 3% to 10%.
+
+Equations or plain words made no difference: 4 wrong each.
+
+The same few mistakes keep coming back:
+
+- **Two stocks, 3 times.** The correlation is applied the wrong way round.
+- **Merton, 2 times.** It builds the price with exp() but forgets to take off half of sigma squared. The
+  average price comes out at 1.25 instead of 1.105.
+- **Heston, 2 times.** It moves the variance first, then uses the new variance for the stock.
+- **CIR, once.** Array shapes get mixed up, so every path gets the same random numbers. With a few hundred
+  paths it runs and looks fine.
+
+We confirmed all of them without our checker. See `check_two_bugs.py` and `check_more_bugs.py` in
+`results/models`.
+
+**Things we changed along the way.** The grader first called the CIR one broken, because our checker uses so
+many paths that the code ran out of memory. That hid the real problem, so the grader now also checks whether
+every path is identical. We graded everything again, and no other result changed. It also shows a gap: the
+checker itself never compares one path with another.
+
+The first version of the Groq script missed an answer because Chrome stops drawing tabs you aren't looking
+at. The model had answered, but we never saw it, so that question was asked again.
+
 ## 16 Dec 2026, gpt-oss-120b: 16 answers graded
 
 Asked through Groq's playground, one fresh chat per question, with temperature 1, medium reasoning and a

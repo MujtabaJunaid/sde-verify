@@ -71,13 +71,14 @@ a file.
 
 | Model | Right | Silently wrong | Broken |
 |---|---|---|---|
-| gpt-oss-120b | 14 | 2 | 0 |
+| gpt-oss-120b | 143 | 8 | 0 |
 | llama3.2:3b | 0 | 3 | 13 |
 
 The small model mostly writes code that crashes, which is easy to notice. The big one never crashed, but
-two of its 16 simulators give wrong numbers without any warning.
+8 of its 151 simulators give wrong numbers without any warning. That's about 1 in 19.
 
-This is one try per question, so please don't read it as a real error rate yet. Every answer is in
+The big model's run is almost finished: we're asking all 16 questions 10 times each, and 9 answers are left. The small model only got
+one try per question, so don't compare the two too closely. Every answer is in
 [results/models](results/models/README.md), and [results/LOG.md](results/LOG.md) tells you how each run went.
 
 The paper plan and notes on related work are in [docs/PLAN.md](docs/PLAN.md).

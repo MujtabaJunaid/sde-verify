@@ -1,0 +1,15 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "task": "TwoAsset",
+ "style": "words",
+ "sample": 6,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 1,
+  "top_p": 1,
+  "reasoning_effort": "medium",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this model:\nTwo stock prices A and B, both with expected growth rate mu per year. A has volatility s1 and B has volatility s2, proportional to their prices. Their random moves have correlation rho.\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 2): n independent paths, 2 state variable(s), in this order: A, B.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: mu, s1, s2, rho.\n- Return an array of shape (steps + 1, n, 2) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng: np.random.Generator, x0: np.ndarray, T: float, steps: int, params: dict) -> np.ndarray:\n    \"\"\"\n    Simulate correlated geometric Brownian motions for two assets.\n\n    Parameters\n    ----------\n    rng : np.random.Generator\n        Random number generator to use.\n    x0 : np.ndarray, shape (n, 2)\n        Initial prices for n independent paths (A, B).\n    T : float\n        Total time in years.\n    steps : int\n        Number of equal time steps.\n    params : dict\n        Dictionary with keys 'mu', 's1', 's2', 'rho'.\n\n    Returns\n    -------\n    np.ndarray, shape (steps + 1, n, 2)\n        Simulated paths, including the initial state.\n    \"\"\"\n    mu = params[\"mu\"]\n    s1 = params[\"s1\"]\n    s2 = params[\"s2\"]\n    rho = params[\"rho\"]\n\n    dt = T / steps\n    sqrt_dt = np.sqrt(dt)\n\n    n = x0.shape[0]\n    out = np.empty((steps + 1, n, 2), dtype=float)\n    out[0] = x0\n\n    # Cholesky factor of the correlation matrix\n    L = np.linalg.cholesky(np.array([[1.0, rho], [rho, 1.0]]))\n\n    # Generate all standard normals at once and induce correlation\n    Z = rng.standard_normal((steps, n, 2))                     # (steps, n, 2)\n    dW = np.einsum(\"ij,tkj->tki\", L, Z) * sqrt_dt               # (steps, n, 2)\n\n    X = x0.copy()\n    drift1 = (mu - 0.5 * s1 ** 2) * dt\n    drift2 = (mu - 0.5 * s2 ** 2) * dt\n\n    for i in range(steps):\n        X[:, 0] = X[:, 0] * np.exp(drift1 + s1 * dW[i, :, 0])\n        X[:, 1] = X[:, 1] * np.exp(drift2 + s2 * dW[i, :, 1])\n        out[i + 1] = X\n\n    return out\n```"
+}

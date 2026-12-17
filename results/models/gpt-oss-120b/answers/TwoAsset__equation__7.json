@@ -1,0 +1,15 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "task": "TwoAsset",
+ "style": "equation",
+ "sample": 7,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 1,
+  "top_p": 1,
+  "reasoning_effort": "medium",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this stochastic differential equation (Ito convention):\ndA = mu A dt + s1 A dW1,  dB = mu B dt + s2 B dW2,  corr(dW1, dW2) = rho\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 2): n independent paths, 2 state variable(s), in this order: A, B.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: mu, s1, s2, rho.\n- Return an array of shape (steps + 1, n, 2) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng: np.random.Generator, x0: np.ndarray, T: float,\n             steps: int, params: dict) -> np.ndarray:\n    \"\"\"\n    Simulate the correlated geometric Brownian motions\n\n        dA = mu A dt + s1 A dW1\n        dB = mu B dt + s2 B dW2 ,   corr(dW1,dW2)=rho\n\n    using the Euler\u2011Maruyama scheme.\n\n    Parameters\n    ----------\n    rng : np.random.Generator\n        Random number generator.\n    x0 : np.ndarray, shape (n, 2)\n        Initial values for A and B of n independent paths.\n    T : float\n        Total time (in years).\n    steps : int\n        Number of time steps (>=1).\n    params : dict\n        Dictionary with keys ``mu``, ``s1``, ``s2`` and ``rho`` (float).\n\n    Returns\n    -------\n    out : np.ndarray, shape (steps+1, n, 2)\n        Simulated paths, including the initial state.\n    \"\"\"\n    mu  = float(params[\"mu\"])\n    s1  = float(params[\"s1\"])\n    s2  = float(params[\"s2\"])\n    rho = float(params[\"rho\"])\n\n    dt = T / steps\n    sqrt_dt = np.sqrt(dt)\n\n    n = x0.shape[0]\n\n    # allocate result array\n    out = np.empty((steps + 1, n, 2), dtype=np.float64)\n    out[0] = x0\n\n    # Cholesky factor for correlated normals\n    # Cov = [[1, rho], [rho, 1]]\n    L = np.array([[1.0, 0.0],\n                  [rho, np.sqrt(1.0 - rho**2)]], dtype=np.float64)\n\n    # current state\n    A = x0[:, 0].copy()\n    B = x0[:, 1].copy()\n\n    for t in range(1, steps + 1):\n        # generate independent standard normals\n        Z = rng.standard_normal(size=(n, 2))\n        # correlate them\n        dW = Z @ L.T * sqrt_dt   # shape (n, 2)\n\n        dW1 = dW[:, 0]\n        dW2 = dW[:, 1]\n\n        # Euler\u2011Maruyama update\n        A += mu * A * dt + s1 * A * dW1\n        B += mu * B * dt + s2 * B * dW2\n\n        out[t, :, 0] = A\n        out[t, :, 1] = B\n\n    return out\n```"
+}

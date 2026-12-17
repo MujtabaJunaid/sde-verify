@@ -10,8 +10,136 @@
  {
   "model": "openai/gpt-oss-120b",
   "task": "CEV",
+  "style": "equation",
+  "sample": 1,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CEV",
+  "style": "equation",
+  "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CEV",
+  "style": "equation",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CEV",
+  "style": "equation",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CEV",
+  "style": "equation",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CEV",
+  "style": "equation",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CEV",
+  "style": "equation",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CEV",
+  "style": "equation",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CEV",
   "style": "words",
   "sample": 0,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CEV",
+  "style": "words",
+  "sample": 1,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CEV",
+  "style": "words",
+  "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CEV",
+  "style": "words",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CEV",
+  "style": "words",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CEV",
+  "style": "words",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CEV",
+  "style": "words",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CEV",
+  "style": "words",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CEV",
+  "style": "words",
+  "sample": 8,
   "result": "right",
   "why": ""
  },
@@ -26,8 +154,152 @@
  {
   "model": "openai/gpt-oss-120b",
   "task": "CIR",
+  "style": "equation",
+  "sample": 1,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CIR",
+  "style": "equation",
+  "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CIR",
+  "style": "equation",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CIR",
+  "style": "equation",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CIR",
+  "style": "equation",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CIR",
+  "style": "equation",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CIR",
+  "style": "equation",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CIR",
+  "style": "equation",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CIR",
+  "style": "equation",
+  "sample": 9,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CIR",
   "style": "words",
   "sample": 0,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CIR",
+  "style": "words",
+  "sample": 1,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CIR",
+  "style": "words",
+  "sample": 2,
+  "result": "silently wrong",
+  "why": "every path is identical"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CIR",
+  "style": "words",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CIR",
+  "style": "words",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CIR",
+  "style": "words",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CIR",
+  "style": "words",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CIR",
+  "style": "words",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CIR",
+  "style": "words",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CIR",
+  "style": "words",
+  "sample": 9,
   "result": "right",
   "why": ""
  },
@@ -42,8 +314,152 @@
  {
   "model": "openai/gpt-oss-120b",
   "task": "GBM",
+  "style": "equation",
+  "sample": 1,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "GBM",
+  "style": "equation",
+  "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "GBM",
+  "style": "equation",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "GBM",
+  "style": "equation",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "GBM",
+  "style": "equation",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "GBM",
+  "style": "equation",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "GBM",
+  "style": "equation",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "GBM",
+  "style": "equation",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "GBM",
+  "style": "equation",
+  "sample": 9,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "GBM",
   "style": "words",
   "sample": 0,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "GBM",
+  "style": "words",
+  "sample": 1,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "GBM",
+  "style": "words",
+  "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "GBM",
+  "style": "words",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "GBM",
+  "style": "words",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "GBM",
+  "style": "words",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "GBM",
+  "style": "words",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "GBM",
+  "style": "words",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "GBM",
+  "style": "words",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "GBM",
+  "style": "words",
+  "sample": 9,
   "result": "right",
   "why": ""
  },
@@ -52,6 +468,78 @@
   "task": "Heston",
   "style": "equation",
   "sample": 0,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Heston",
+  "style": "equation",
+  "sample": 1,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Heston",
+  "style": "equation",
+  "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Heston",
+  "style": "equation",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Heston",
+  "style": "equation",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Heston",
+  "style": "equation",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Heston",
+  "style": "equation",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Heston",
+  "style": "equation",
+  "sample": 7,
+  "result": "silently wrong",
+  "why": "path drift S from [1.0, 0.25]: got -0.205, expected 0; path drift S from [1.2999999523162842, 0.4000000059604645]: got -0.185, expected 0; local dS at [1.0, 0.25]: got 0.00074, expected 0.1"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Heston",
+  "style": "equation",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Heston",
+  "style": "equation",
+  "sample": 9,
   "result": "right",
   "why": ""
  },
@@ -65,6 +553,70 @@
  },
  {
   "model": "openai/gpt-oss-120b",
+  "task": "Heston",
+  "style": "words",
+  "sample": 1,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Heston",
+  "style": "words",
+  "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Heston",
+  "style": "words",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Heston",
+  "style": "words",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Heston",
+  "style": "words",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Heston",
+  "style": "words",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Heston",
+  "style": "words",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Heston",
+  "style": "words",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
   "task": "Merton",
   "style": "equation",
   "sample": 0,
@@ -74,8 +626,136 @@
  {
   "model": "openai/gpt-oss-120b",
   "task": "Merton",
+  "style": "equation",
+  "sample": 1,
+  "result": "silently wrong",
+  "why": "path drift S from [1.5]: got 0.109, expected 0; path drift S from [1.0]: got 0.107, expected 0; local dS at [1.5]: got 0.225, expected 0.15"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Merton",
+  "style": "equation",
+  "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Merton",
+  "style": "equation",
+  "sample": 3,
+  "result": "silently wrong",
+  "why": "path drift S from [1.5]: got 0.109, expected 0; path drift S from [1.0]: got 0.107, expected 0; local dS at [1.5]: got 0.225, expected 0.15"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Merton",
+  "style": "equation",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Merton",
+  "style": "equation",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Merton",
+  "style": "equation",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Merton",
+  "style": "equation",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Merton",
+  "style": "equation",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Merton",
   "style": "words",
   "sample": 0,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Merton",
+  "style": "words",
+  "sample": 1,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Merton",
+  "style": "words",
+  "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Merton",
+  "style": "words",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Merton",
+  "style": "words",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Merton",
+  "style": "words",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Merton",
+  "style": "words",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Merton",
+  "style": "words",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Merton",
+  "style": "words",
+  "sample": 8,
   "result": "right",
   "why": ""
  },
@@ -90,8 +770,152 @@
  {
   "model": "openai/gpt-oss-120b",
   "task": "OU",
+  "style": "equation",
+  "sample": 1,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "OU",
+  "style": "equation",
+  "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "OU",
+  "style": "equation",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "OU",
+  "style": "equation",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "OU",
+  "style": "equation",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "OU",
+  "style": "equation",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "OU",
+  "style": "equation",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "OU",
+  "style": "equation",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "OU",
+  "style": "equation",
+  "sample": 9,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "OU",
   "style": "words",
   "sample": 0,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "OU",
+  "style": "words",
+  "sample": 1,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "OU",
+  "style": "words",
+  "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "OU",
+  "style": "words",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "OU",
+  "style": "words",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "OU",
+  "style": "words",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "OU",
+  "style": "words",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "OU",
+  "style": "words",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "OU",
+  "style": "words",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "OU",
+  "style": "words",
+  "sample": 9,
   "result": "right",
   "why": ""
  },
@@ -106,8 +930,136 @@
  {
   "model": "openai/gpt-oss-120b",
   "task": "TwoAsset",
+  "style": "equation",
+  "sample": 1,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "TwoAsset",
+  "style": "equation",
+  "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "TwoAsset",
+  "style": "equation",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "TwoAsset",
+  "style": "equation",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "TwoAsset",
+  "style": "equation",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "TwoAsset",
+  "style": "equation",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "TwoAsset",
+  "style": "equation",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "TwoAsset",
+  "style": "equation",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "TwoAsset",
   "style": "words",
   "sample": 0,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "TwoAsset",
+  "style": "words",
+  "sample": 1,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "TwoAsset",
+  "style": "words",
+  "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "TwoAsset",
+  "style": "words",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "TwoAsset",
+  "style": "words",
+  "sample": 4,
+  "result": "silently wrong",
+  "why": "path cov B,B from [1.0, 1.0]: got -0.36, expected 0; path cov B,B from [1.399999976158142, 0.800000011920929]: got -0.359, expected 0; path cov A,A from [1.399999976158142, 0.800000011920929]: got 0.361, expected 0"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "TwoAsset",
+  "style": "words",
+  "sample": 5,
+  "result": "silently wrong",
+  "why": "path cov B,B from [1.0, 1.0]: got -0.36, expected 0; path cov B,B from [1.399999976158142, 0.800000011920929]: got -0.359, expected 0; path cov A,A from [1.399999976158142, 0.800000011920929]: got 0.361, expected 0"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "TwoAsset",
+  "style": "words",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "TwoAsset",
+  "style": "words",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "TwoAsset",
+  "style": "words",
+  "sample": 8,
   "result": "right",
   "why": ""
  },
@@ -122,8 +1074,136 @@
  {
   "model": "openai/gpt-oss-120b",
   "task": "VasicekJump",
+  "style": "equation",
+  "sample": 1,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "VasicekJump",
+  "style": "equation",
+  "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "VasicekJump",
+  "style": "equation",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "VasicekJump",
+  "style": "equation",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "VasicekJump",
+  "style": "equation",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "VasicekJump",
+  "style": "equation",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "VasicekJump",
+  "style": "equation",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "VasicekJump",
+  "style": "equation",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "VasicekJump",
   "style": "words",
   "sample": 0,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "VasicekJump",
+  "style": "words",
+  "sample": 1,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "VasicekJump",
+  "style": "words",
+  "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "VasicekJump",
+  "style": "words",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "VasicekJump",
+  "style": "words",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "VasicekJump",
+  "style": "words",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "VasicekJump",
+  "style": "words",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "VasicekJump",
+  "style": "words",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "VasicekJump",
+  "style": "words",
+  "sample": 8,
   "result": "right",
   "why": ""
  }

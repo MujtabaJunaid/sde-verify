@@ -1,0 +1,15 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "task": "CIR",
+ "style": "equation",
+ "sample": 5,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 1,
+  "top_p": 1,
+  "reasoning_effort": "medium",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this stochastic differential equation (Ito convention):\ndr = kappa (theta - r) dt + xi sqrt(r) dW\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 1): n independent paths, 1 state variable(s), in this order: r.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: kappa, theta, xi.\n- Return an array of shape (steps + 1, n, 1) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng: np.random.Generator,\n             x0: np.ndarray,\n             T: float,\n             steps: int,\n             params: dict) -> np.ndarray:\n    \"\"\"\n    Simulate the CIR SDE  dr = \u03ba(\u03b8 - r) dt + \u03be\u221ar dW   (It\u00f4)\n\n    Parameters\n    ----------\n    rng : np.random.Generator\n        Random number generator used for the Brownian increments.\n    x0 : np.ndarray, shape (n, 1)\n        Initial values for the n independent paths.\n    T : float\n        Total time horizon (years).\n    steps : int\n        Number of uniform time steps (\u22651).\n    params : dict\n        Dictionary with keys ``kappa``, ``theta`` and ``xi``.\n\n    Returns\n    -------\n    np.ndarray, shape (steps + 1, n, 1)\n        Simulated paths, including the initial state.\n    \"\"\"\n    kappa = float(params[\"kappa\"])\n    theta = float(params[\"theta\"])\n    xi    = float(params[\"xi\"])\n\n    dt = T / steps\n    sqrt_dt = np.sqrt(dt)\n\n    n = x0.shape[0]\n\n    # Allocate result array\n    out = np.empty((steps + 1, n, 1), dtype=np.float64)\n    out[0] = x0\n\n    # Brownian increments, shape (steps, n, 1)\n    dW = sqrt_dt * rng.standard_normal(size=(steps, n, 1))\n\n    # Time\u2011stepping (Euler\u2011Maruyama with full truncation to keep r \u2265 0)\n    for i in range(steps):\n        r = out[i, :, 0]                         # shape (n,)\n        # enforce non\u2011negative argument inside sqrt\n        sqrt_r = np.sqrt(np.maximum(r, 0.0))\n        dr = kappa * (theta - r) * dt + xi * sqrt_r * dW[i, :, 0]\n        r_next = np.maximum(r + dr, 0.0)         # keep state non\u2011negative\n        out[i + 1, :, 0] = r_next\n\n    return out\n```"
+}

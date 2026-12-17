@@ -1,0 +1,15 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "task": "TwoAsset",
+ "style": "words",
+ "sample": 7,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 1,
+  "top_p": 1,
+  "reasoning_effort": "medium",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this model:\nTwo stock prices A and B, both with expected growth rate mu per year. A has volatility s1 and B has volatility s2, proportional to their prices. Their random moves have correlation rho.\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 2): n independent paths, 2 state variable(s), in this order: A, B.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: mu, s1, s2, rho.\n- Return an array of shape (steps + 1, n, 2) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng, x0, T, steps, params):\n    \"\"\"\n    Simulate two correlated geometric Brownian motions.\n\n    Parameters\n    ----------\n    rng : np.random.Generator\n        Random number generator.\n    x0 : np.ndarray, shape (n, 2)\n        Initial values for the n paths: columns are [A, B].\n    T : float\n        Total time in years.\n    steps : int\n        Number of equal time steps.\n    params : dict\n        Keys:\n            - mu : float, drift (expected growth rate)\n            - s1 : float, volatility of A\n            - s2 : float, volatility of B\n            - rho: float, correlation between the Brownian motions\n\n    Returns\n    -------\n    np.ndarray, shape (steps + 1, n, 2)\n        Simulated paths, including the initial state.\n    \"\"\"\n    mu = params[\"mu\"]\n    s1 = params[\"s1\"]\n    s2 = params[\"s2\"]\n    rho = params[\"rho\"]\n\n    dt = T / steps\n    sqrt_dt = np.sqrt(dt)\n\n    # Cholesky factor for correlation matrix [[1, rho], [rho, 1]]\n    L = np.linalg.cholesky(np.array([[1.0, rho],\n                                     [rho, 1.0]]))\n\n    # Pre\u2011allocate result array\n    n = x0.shape[0]\n    out = np.empty((steps + 1, n, 2), dtype=float)\n    out[0] = x0\n\n    # Generate all standard normal draws at once: shape (steps, n, 2)\n    Z = rng.standard_normal(size=(steps, n, 2))\n    # Impose correlation\n    Zc = Z @ L.T   # shape (steps, n, 2)\n\n    # Pre\u2011compute deterministic parts of the GBM exponent\n    drift_A = (mu - 0.5 * s1 ** 2) * dt\n    drift_B = (mu - 0.5 * s2 ** 2) * dt\n\n    # Simulate step by step (vectorised across paths)\n    X = x0.copy()\n    for t in range(steps):\n        # stochastic increments\n        dW_A = Zc[t, :, 0] * sqrt_dt\n        dW_B = Zc[t, :, 1] * sqrt_dt\n\n        X[:, 0] = X[:, 0] * np.exp(drift_A + s1 * dW_A)\n        X[:, 1] = X[:, 1] * np.exp(drift_B + s2 * dW_B)\n\n        out[t + 1] = X\n\n    return out\n```"
+}

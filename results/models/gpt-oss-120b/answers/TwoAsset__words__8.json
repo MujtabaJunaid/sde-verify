@@ -1,0 +1,15 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "task": "TwoAsset",
+ "style": "words",
+ "sample": 8,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 1,
+  "top_p": 1,
+  "reasoning_effort": "medium",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this model:\nTwo stock prices A and B, both with expected growth rate mu per year. A has volatility s1 and B has volatility s2, proportional to their prices. Their random moves have correlation rho.\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 2): n independent paths, 2 state variable(s), in this order: A, B.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: mu, s1, s2, rho.\n- Return an array of shape (steps + 1, n, 2) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng, x0, T, steps, params):\n    \"\"\"\n    Simulate correlated geometric Brownian motions for two assets.\n\n    Parameters\n    ----------\n    rng : np.random.Generator\n        Random number generator to use.\n    x0 : np.ndarray, shape (n, 2)\n        Initial prices for the n paths (columns: A, B).\n    T : float\n        Total time horizon (in years).\n    steps : int\n        Number of equal time steps.\n    params : dict\n        Dictionary with keys:\n            - 'mu'  : expected growth rate (float)\n            - 's1'  : volatility of A (float)\n            - 's2'  : volatility of B (float)\n            - 'rho' : correlation between the Brownian motions (float, |rho|\u22641)\n\n    Returns\n    -------\n    np.ndarray, shape (steps + 1, n, 2)\n        Simulated paths, including the initial state.\n    \"\"\"\n    mu = params[\"mu\"]\n    s1 = params[\"s1\"]\n    s2 = params[\"s2\"]\n    rho = params[\"rho\"]\n\n    dt = T / steps\n    sqrt_dt = np.sqrt(dt)\n\n    # Cholesky factor for the correlation matrix\n    L = np.linalg.cholesky(np.array([[1.0, rho],\n                                    [rho, 1.0]]))\n\n    n = x0.shape[0]\n    out = np.empty((steps + 1, n, 2), dtype=np.float64)\n    out[0] = x0\n\n    # Pre\u2011compute drift terms\n    drift_A = (mu - 0.5 * s1 ** 2) * dt\n    drift_B = (mu - 0.5 * s2 ** 2) * dt\n\n    for t in range(steps):\n        # Independent standard normals for each path\n        Z = rng.standard_normal((n, 2))\n        # Introduce correlation\n        Z = Z @ L.T\n\n        # Diffusion terms\n        diff_A = s1 * sqrt_dt * Z[:, 0]\n        diff_B = s2 * sqrt_dt * Z[:, 1]\n\n        # GBM update (vectorised)\n        out[t + 1, :, 0] = out[t, :, 0] * np.exp(drift_A + diff_A)\n        out[t + 1, :, 1] = out[t, :, 1] * np.exp(drift_B + diff_B)\n\n    return out\n```"
+}

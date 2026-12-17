@@ -1,0 +1,15 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "task": "CEV",
+ "style": "words",
+ "sample": 8,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 1,
+  "top_p": 1,
+  "reasoning_effort": "medium",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this model:\nA stock price S with expected growth rate mu per year. The size of its random noise is sigma times S raised to the power beta, instead of being proportional to S.\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 1): n independent paths, 1 state variable(s), in this order: S.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: mu, sigma, beta.\n- Return an array of shape (steps + 1, n, 1) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng: np.random.Generator, x0: np.ndarray, T: float, steps: int, params: dict) -> np.ndarray:\n    \"\"\"\n    Simulate paths of the SDE:\n        dS = mu * S * dt + sigma * S**beta * dW\n\n    Parameters\n    ----------\n    rng : np.random.Generator\n        Random number generator to draw normal increments.\n    x0 : np.ndarray, shape (n, 1)\n        Initial stock prices for n independent paths.\n    T : float\n        Total time horizon (in years).\n    steps : int\n        Number of equal time steps.\n    params : dict\n        Dictionary with keys:\n            - 'mu'    : drift coefficient (float)\n            - 'sigma' : diffusion coefficient (float)\n            - 'beta'  : exponent for the diffusion term (float)\n\n    Returns\n    -------\n    np.ndarray, shape (steps + 1, n, 1)\n        Simulated paths; the first slice (index 0) contains the initial state x0.\n    \"\"\"\n    mu = params[\"mu\"]\n    sigma = params[\"sigma\"]\n    beta = params[\"beta\"]\n\n    dt = T / steps\n    sqrt_dt = np.sqrt(dt)\n\n    # Ensure x0 is (n, 1)\n    x = x0.reshape(-1, 1).astype(float)\n    n = x.shape[0]\n\n    # Allocate array for the whole trajectory\n    out = np.empty((steps + 1, n, 1), dtype=float)\n    out[0, :, 0] = x[:, 0]\n\n    # Generate all Brownian increments at once: shape (steps, n, 1)\n    dW = rng.standard_normal(size=(steps, n, 1)) * sqrt_dt\n\n    for i in range(steps):\n        # Euler\u2013Maruyama update (vectorised over paths)\n        S = out[i, :, 0:1]                     # shape (n, 1)\n        drift = mu * S * dt\n        diffusion = sigma * (S ** beta) * dW[i]\n        out[i + 1, :, 0:1] = S + drift + diffusion\n\n    return out\n```"
+}

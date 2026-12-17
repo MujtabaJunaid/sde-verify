@@ -1,0 +1,15 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "task": "GBM",
+ "style": "words",
+ "sample": 7,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 1,
+  "top_p": 1,
+  "reasoning_effort": "medium",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this model:\nA stock price S. Its expected growth rate is mu per year and its volatility is sigma per year, both proportional to the current price. The average of S after time t must be S0 * exp(mu * t).\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 1): n independent paths, 1 state variable(s), in this order: S.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: mu, sigma.\n- Return an array of shape (steps + 1, n, 1) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng: np.random.Generator, x0: np.ndarray, T: float, steps: int, params: dict) -> np.ndarray:\n    \"\"\"\n    Simulate geometric Brownian motion paths.\n\n    Parameters\n    ----------\n    rng : np.random.Generator\n        Random number generator for normal draws.\n    x0 : np.ndarray, shape (n, 1)\n        Initial stock price for each of the n independent paths.\n    T : float\n        Total simulation time (years).\n    steps : int\n        Number of equal time steps (>=1).\n    params : dict\n        Dictionary with keys:\n            - 'mu' (float): expected growth rate per year.\n            - 'sigma' (float): volatility per year.\n\n    Returns\n    -------\n    np.ndarray, shape (steps + 1, n, 1)\n        Simulated stock prices. The first slice (index 0) is the initial state `x0`.\n    \"\"\"\n    mu = params[\"mu\"]\n    sigma = params[\"sigma\"]\n\n    dt = T / steps\n    drift = (mu - 0.5 * sigma ** 2) * dt          # deterministic part of log increment\n    diffusion = sigma * np.sqrt(dt)               # stochastic scaling\n\n    # Normal increments for each step and each path (shape: steps \u00d7 n \u00d7 1)\n    z = rng.standard_normal((steps, x0.shape[0], 1))\n\n    # Log\u2011price increments\n    log_inc = drift + diffusion * z\n\n    # Cumulative log\u2011price changes\n    cum_log = np.cumsum(log_inc, axis=0)\n\n    # Allocate output array\n    out = np.empty((steps + 1, x0.shape[0], 1), dtype=x0.dtype)\n\n    # Initial condition\n    out[0] = x0\n\n    # Apply exponential of cumulative log changes to initial price\n    out[1:] = x0 * np.exp(cum_log)\n\n    return out\n```"
+}

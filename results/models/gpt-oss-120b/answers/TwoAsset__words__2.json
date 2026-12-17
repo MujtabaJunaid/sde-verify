@@ -1,0 +1,15 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "task": "TwoAsset",
+ "style": "words",
+ "sample": 2,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 1,
+  "top_p": 1,
+  "reasoning_effort": "medium",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this model:\nTwo stock prices A and B, both with expected growth rate mu per year. A has volatility s1 and B has volatility s2, proportional to their prices. Their random moves have correlation rho.\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 2): n independent paths, 2 state variable(s), in this order: A, B.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: mu, s1, s2, rho.\n- Return an array of shape (steps + 1, n, 2) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng, x0, T, steps, params):\n    \"\"\"\n    Simulate two correlated geometric Brownian motions.\n\n    Parameters\n    ----------\n    rng : np.random.Generator\n        Random number generator.\n    x0 : np.ndarray, shape (n, 2)\n        Initial values for the n paths (A, B).\n    T : float\n        Total time in years.\n    steps : int\n        Number of time steps.\n    params : dict\n        Dictionary with keys 'mu', 's1', 's2', 'rho'.\n\n    Returns\n    -------\n    np.ndarray, shape (steps + 1, n, 2)\n        Simulated paths, including the initial state.\n    \"\"\"\n    mu = params[\"mu\"]\n    s1 = params[\"s1\"]\n    s2 = params[\"s2\"]\n    rho = params[\"rho\"]\n\n    dt = T / steps\n    sqrt_dt = np.sqrt(dt)\n\n    # Cholesky factor of the correlation matrix [[1, rho], [rho, 1]]\n    chol = np.array([[1.0, 0.0],\n                     [rho, np.sqrt(1.0 - rho**2)]])\n\n    # Independent standard normals for all steps and paths\n    Z = rng.standard_normal((steps, x0.shape[0], 2))\n\n    # Correlated Brownian increments dW = chol @ Z * sqrt(dt)\n    dW = np.einsum(\"ij,tkj->tki\", chol, Z) * sqrt_dt   # shape (steps, n, 2)\n\n    # Allocate result array\n    out = np.empty((steps + 1, x0.shape[0], 2), dtype=float)\n    out[0] = x0\n\n    X = x0.copy()                     # current state, shape (n, 2)\n    sigma = np.array([s1, s2])        # shape (2,)\n\n    for i in range(steps):\n        # Euler\u2011Maruyama update: X_{t+dt} = X_t + mu*X_t*dt + sigma*X_t*dW\n        X = X + mu * X * dt + X * sigma * dW[i]\n        out[i + 1] = X\n\n    return out\n```"
+}

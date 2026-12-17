@@ -75,6 +75,9 @@ def grade_one(path):
     except Exception as e:
         return "broken", f"{type(e).__name__}: {str(e)[:120]}"
 
+    if np.ptp(X[-1], axis=0).max() == 0:
+        return "silently wrong", "every path is identical"
+
     def wrapped(key, x0, T, steps, params):
         def run(k, x):
             rng = np.random.default_rng(np.asarray(k).astype(np.uint32).tolist())

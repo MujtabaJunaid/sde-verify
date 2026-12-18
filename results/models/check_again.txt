@@ -1,0 +1,30 @@
+gpt-oss-120b CIR__words__2: skipped, it needs too much memory here. See check_more_bugs.py
+gpt-oss-120b Heston__equation__7: graded silently wrong, off by up to 9.84%
+gpt-oss-120b Heston__words__0: graded silently wrong, off by up to 9.84%
+gpt-oss-120b Merton__equation__1: graded silently wrong, off by up to 5.03%
+gpt-oss-120b Merton__equation__3: graded silently wrong, off by up to 5.03%
+gpt-oss-120b TwoAsset__equation__0: graded silently wrong, off by up to 21.9%
+gpt-oss-120b TwoAsset__words__4: graded silently wrong, off by up to 25.2%
+gpt-oss-120b TwoAsset__words__5: graded silently wrong, off by up to 25.2%
+gpt-oss-120b: both checks agree on 159 of 159 answers
+
+qwen3.8-27b CEV__words__4: graded silently wrong, off by up to 28.5%
+qwen3.8-27b CEV__words__5: graded silently wrong, off by up to 1.27e+03%
+qwen3.8-27b CIR__equation__6: graded silently wrong, off by up to 574%
+qwen3.8-27b GBM__equation__5: graded silently wrong, off by up to 2.49e+04%
+qwen3.8-27b Heston__equation__3: graded silently wrong, off by up to 1.22e+24%
+qwen3.8-27b Heston__words__0: graded silently wrong, off by up to 1.22e+24%
+qwen3.8-27b Heston__words__1: graded silently wrong, off by up to 82.6%
+qwen3.8-27b Heston__words__3: graded silently wrong, off by up to 6.99%
+qwen3.8-27b Merton__words__1: graded silently wrong, off by up to 14.8%
+qwen3.8-27b Merton__words__3: graded silently wrong, off by up to 5.71e+05%
+qwen3.8-27b Merton__words__6: graded silently wrong, off by up to 7.2%
+qwen3.8-27b Merton__words__7: graded silently wrong, off by up to 5.36%
+qwen3.8-27b TwoAsset__equation__4: graded silently wrong, off by up to 1.47e+04%
+qwen3.8-27b TwoAsset__words__0: graded silently wrong, off by up to 71.7%
+qwen3.8-27b TwoAsset__words__4: graded silently wrong, off by up to 25.2%
+qwen3.8-27b TwoAsset__words__7: graded silently wrong, off by up to 71.6%
+qwen3.8-27b TwoAsset__words__8: graded silently wrong, off by up to 11.9%
+qwen3.8-27b TwoAsset__words__9: graded silently wrong, off by up to 71.6%
+qwen3.8-27b: both checks agree on 158 of 158 answers
+

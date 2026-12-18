@@ -1,0 +1,15 @@
+{
+ "model": "qwen/qwen3.8-27b",
+ "task": "VasicekJump",
+ "style": "equation",
+ "sample": 6,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "reasoning_effort": "default",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this stochastic differential equation (Ito convention):\ndx = kappa (theta - x) dt + sigma dW + Z dN,  N is Poisson with intensity lam per year, Z is Normal with mean m and standard deviation delta\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 1): n independent paths, 1 state variable(s), in this order: x.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: kappa, theta, sigma, lam, m, delta.\n- Return an array of shape (steps + 1, n, 1) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng, x0, T, steps, params):\n    \"\"\"\n    Simulate the SDE: dx = kappa*(theta - x)*dt + sigma*dW + Z*dN\n    where N is Poisson with intensity lam, Z ~ N(m, delta^2)\n    \n    Parameters:\n    -----------\n    rng : numpy.random.Generator\n        Random number generator\n    x0 : array of shape (n, 1)\n        Initial values for n independent paths\n    T : float\n        Total time in years\n    steps : int\n        Number of time steps\n    params : dict\n        Dictionary with keys: kappa, theta, sigma, lam, m, delta\n    \n    Returns:\n    --------\n    array of shape (steps + 1, n, 1)\n        Simulated paths at each time step\n    \"\"\"\n    # Extract parameters\n    kappa = params['kappa']\n    theta = params['theta']\n    sigma = params['sigma']\n    lam = params['lam']\n    m = params['m']\n    delta = params['delta']\n    \n    # Time step\n    dt = T / steps\n    \n    # Number of paths\n    n = x0.shape[0]\n    \n    # Initialize the output array\n    X = np.zeros((steps + 1, n, 1))\n    X[0] = x0\n    \n    # Pre-generate all random numbers for efficiency\n    # Brownian increments: dW ~ N(0, sqrt(dt))\n    dW = rng.normal(0, np.sqrt(dt), size=(steps, n, 1))\n    \n    # Poisson jumps: N ~ Poisson(lam * dt)\n    N = rng.poisson(lam * dt, size=(steps, n, 1))\n    \n    # Jump sizes: Z ~ N(m, delta^2)\n    Z = rng.normal(m, delta, size=(steps, n, 1))\n    \n    # Simulate step by step\n    for i in range(steps):\n        drift = kappa * (theta - X[i]) * dt\n        diffusion = sigma * dW[i]\n        jumps = Z[i] * N[i]\n        \n        X[i + 1] = X[i] + drift + diffusion + jumps\n    \n    return X\n```"
+}

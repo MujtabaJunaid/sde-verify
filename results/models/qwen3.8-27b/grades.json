@@ -26,6 +26,62 @@
  {
   "model": "qwen/qwen3.8-27b",
   "task": "CEV",
+  "style": "equation",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CEV",
+  "style": "equation",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CEV",
+  "style": "equation",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CEV",
+  "style": "equation",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CEV",
+  "style": "equation",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CEV",
+  "style": "equation",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CEV",
+  "style": "equation",
+  "sample": 9,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CEV",
   "style": "words",
   "sample": 0,
   "result": "right",
@@ -49,6 +105,62 @@
  },
  {
   "model": "qwen/qwen3.8-27b",
+  "task": "CEV",
+  "style": "words",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CEV",
+  "style": "words",
+  "sample": 4,
+  "result": "silently wrong",
+  "why": "path cov S,S from [1.5]: got 0.887, expected 0; path cov S,S from [1.0]: got 0.77, expected 0; local dS*dS at [1.5]: got 0.302, expected 0.159"
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CEV",
+  "style": "words",
+  "sample": 5,
+  "result": "silently wrong",
+  "why": "local dS*dS at [1.0]: got 6.74, expected 0.09; local dS*dS at [1.5]: got 11.9, expected 0.159; path cov S,S from [1.5]: got 56.2, expected 0"
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CEV",
+  "style": "words",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CEV",
+  "style": "words",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CEV",
+  "style": "words",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CEV",
+  "style": "words",
+  "sample": 9,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
   "task": "CIR",
   "style": "equation",
   "sample": 0,
@@ -74,6 +186,62 @@
  {
   "model": "qwen/qwen3.8-27b",
   "task": "CIR",
+  "style": "equation",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CIR",
+  "style": "equation",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CIR",
+  "style": "equation",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CIR",
+  "style": "equation",
+  "sample": 6,
+  "result": "silently wrong",
+  "why": "every path is identical"
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CIR",
+  "style": "equation",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CIR",
+  "style": "equation",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CIR",
+  "style": "equation",
+  "sample": 9,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CIR",
   "style": "words",
   "sample": 0,
   "result": "right",
@@ -97,6 +265,62 @@
  },
  {
   "model": "qwen/qwen3.8-27b",
+  "task": "CIR",
+  "style": "words",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CIR",
+  "style": "words",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CIR",
+  "style": "words",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CIR",
+  "style": "words",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CIR",
+  "style": "words",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CIR",
+  "style": "words",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "CIR",
+  "style": "words",
+  "sample": 9,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
   "task": "GBM",
   "style": "equation",
   "sample": 0,
@@ -122,6 +346,62 @@
  {
   "model": "qwen/qwen3.8-27b",
   "task": "GBM",
+  "style": "equation",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "GBM",
+  "style": "equation",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "GBM",
+  "style": "equation",
+  "sample": 5,
+  "result": "silently wrong",
+  "why": "local dS*dS at [1.0]: got 12, expected 0.16; local dS*dS at [1.600000023841858]: got 30.8, expected 0.41; path cov S,S from [1.600000023841858]: got 29.2, expected 0"
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "GBM",
+  "style": "equation",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "GBM",
+  "style": "equation",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "GBM",
+  "style": "equation",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "GBM",
+  "style": "equation",
+  "sample": 9,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "GBM",
   "style": "words",
   "sample": 0,
   "result": "right",
@@ -140,6 +420,62 @@
   "task": "GBM",
   "style": "words",
   "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "GBM",
+  "style": "words",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "GBM",
+  "style": "words",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "GBM",
+  "style": "words",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "GBM",
+  "style": "words",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "GBM",
+  "style": "words",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "GBM",
+  "style": "words",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "GBM",
+  "style": "words",
+  "sample": 9,
   "result": "right",
   "why": ""
  },
@@ -164,6 +500,62 @@
   "task": "Heston",
   "style": "equation",
   "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Heston",
+  "style": "equation",
+  "sample": 3,
+  "result": "silently wrong",
+  "why": "path cov v,v from [1.2999999523162842, 0.4000000059604645]: got 57.9, expected 0; path cov v,v from [1.0, 0.25]: got 55.4, expected 0; local dv*dv at [1.0, 0.25]: got 1.55, expected 0.0225"
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Heston",
+  "style": "equation",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Heston",
+  "style": "equation",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Heston",
+  "style": "equation",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Heston",
+  "style": "equation",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Heston",
+  "style": "equation",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Heston",
+  "style": "equation",
+  "sample": 9,
   "result": "right",
   "why": ""
  },
@@ -193,6 +585,62 @@
  },
  {
   "model": "qwen/qwen3.8-27b",
+  "task": "Heston",
+  "style": "words",
+  "sample": 3,
+  "result": "silently wrong",
+  "why": "local dS*dS at [1.2999999523162842, 0.4000000059604645]: got 0.401, expected 0.676; path cov S,v from [1.2999999523162842, 0.4000000059604645]: got 0.125, expected 0; path first step size S from [1.2999999523162842, 0.4000000059604645]: got -0.41, expected 0"
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Heston",
+  "style": "words",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Heston",
+  "style": "words",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Heston",
+  "style": "words",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Heston",
+  "style": "words",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Heston",
+  "style": "words",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Heston",
+  "style": "words",
+  "sample": 9,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
   "task": "Merton",
   "style": "equation",
   "sample": 0,
@@ -212,6 +660,62 @@
   "task": "Merton",
   "style": "equation",
   "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Merton",
+  "style": "equation",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Merton",
+  "style": "equation",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Merton",
+  "style": "equation",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Merton",
+  "style": "equation",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Merton",
+  "style": "equation",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Merton",
+  "style": "equation",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Merton",
+  "style": "equation",
+  "sample": 9,
   "result": "right",
   "why": ""
  },
@@ -241,6 +745,62 @@
  },
  {
   "model": "qwen/qwen3.8-27b",
+  "task": "Merton",
+  "style": "words",
+  "sample": 3,
+  "result": "silently wrong",
+  "why": "path cov S,S from [1.0]: got 45.9, expected 0; path cov S,S from [1.5]: got 45.9, expected 0; local dS*dS at [1.5]: got 18.1, expected 0.404"
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Merton",
+  "style": "words",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Merton",
+  "style": "words",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Merton",
+  "style": "words",
+  "sample": 6,
+  "result": "silently wrong",
+  "why": "path drift S from [1.0]: got 0.243, expected 0; path drift S from [1.5]: got 0.237, expected 0; local dS at [1.5]: got 0.31, expected 0.15"
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Merton",
+  "style": "words",
+  "sample": 7,
+  "result": "silently wrong",
+  "why": "path drift S from [1.5]: got 0.136, expected 0; path drift S from [1.0]: got 0.134, expected 0; local dS at [1.5]: got 0.242, expected 0.15"
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Merton",
+  "style": "words",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "Merton",
+  "style": "words",
+  "sample": 9,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
   "task": "OU",
   "style": "equation",
   "sample": 0,
@@ -260,6 +820,62 @@
   "task": "OU",
   "style": "equation",
   "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "OU",
+  "style": "equation",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "OU",
+  "style": "equation",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "OU",
+  "style": "equation",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "OU",
+  "style": "equation",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "OU",
+  "style": "equation",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "OU",
+  "style": "equation",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "OU",
+  "style": "equation",
+  "sample": 9,
   "result": "right",
   "why": ""
  },
@@ -289,6 +905,62 @@
  },
  {
   "model": "qwen/qwen3.8-27b",
+  "task": "OU",
+  "style": "words",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "OU",
+  "style": "words",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "OU",
+  "style": "words",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "OU",
+  "style": "words",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "OU",
+  "style": "words",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "OU",
+  "style": "words",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "OU",
+  "style": "words",
+  "sample": 9,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
   "task": "TwoAsset",
   "style": "equation",
   "sample": 0,
@@ -308,6 +980,62 @@
   "task": "TwoAsset",
   "style": "equation",
   "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "TwoAsset",
+  "style": "equation",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "TwoAsset",
+  "style": "equation",
+  "sample": 4,
+  "result": "silently wrong",
+  "why": "local dA*dA at [1.0, 1.0]: got 6.75, expected 0.09; local dB*dB at [1.399999976158142, 0.800000011920929]: got 12, expected 0.16; local dA*dA at [1.399999976158142, 0.800000011920929]: got 13.2, expected 0.176"
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "TwoAsset",
+  "style": "equation",
+  "sample": 5,
+  "result": "broken",
+  "why": "AttributeError: 'numpy.random._generator.Generator' object has no attribute 'standard_standard'"
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "TwoAsset",
+  "style": "equation",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "TwoAsset",
+  "style": "equation",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "TwoAsset",
+  "style": "equation",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "TwoAsset",
+  "style": "equation",
+  "sample": 9,
   "result": "right",
   "why": ""
  },
@@ -337,6 +1065,62 @@
  },
  {
   "model": "qwen/qwen3.8-27b",
+  "task": "TwoAsset",
+  "style": "words",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "TwoAsset",
+  "style": "words",
+  "sample": 4,
+  "result": "silently wrong",
+  "why": "path cov B,B from [1.0, 1.0]: got -0.36, expected 0; path cov B,B from [1.399999976158142, 0.800000011920929]: got -0.359, expected 0; path cov A,A from [1.399999976158142, 0.800000011920929]: got 0.361, expected 0"
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "TwoAsset",
+  "style": "words",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "TwoAsset",
+  "style": "words",
+  "sample": 6,
+  "result": "broken",
+  "why": "ValueError: operands could not be broadcast together with shapes (500,) (500,2) "
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "TwoAsset",
+  "style": "words",
+  "sample": 7,
+  "result": "silently wrong",
+  "why": "path cov A,A from [1.0, 1.0]: got -0.91, expected 0; path cov A,A from [1.399999976158142, 0.800000011920929]: got -0.91, expected 0; path cov A,B from [1.399999976158142, 0.800000011920929]: got -0.51, expected 0"
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "TwoAsset",
+  "style": "words",
+  "sample": 8,
+  "result": "silently wrong",
+  "why": "path drift B from [1.399999976158142, 0.800000011920929]: got -0.255, expected 0; path drift B from [1.0, 1.0]: got -0.244, expected 0; path drift A from [1.399999976158142, 0.800000011920929]: got -0.152, expected 0"
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "TwoAsset",
+  "style": "words",
+  "sample": 9,
+  "result": "silently wrong",
+  "why": "path cov A,A from [1.0, 1.0]: got -0.91, expected 0; path cov A,A from [1.399999976158142, 0.800000011920929]: got -0.91, expected 0; path cov A,B from [1.399999976158142, 0.800000011920929]: got -0.51, expected 0"
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
   "task": "VasicekJump",
   "style": "equation",
   "sample": 0,
@@ -362,6 +1146,62 @@
  {
   "model": "qwen/qwen3.8-27b",
   "task": "VasicekJump",
+  "style": "equation",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "VasicekJump",
+  "style": "equation",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "VasicekJump",
+  "style": "equation",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "VasicekJump",
+  "style": "equation",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "VasicekJump",
+  "style": "equation",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "VasicekJump",
+  "style": "equation",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "VasicekJump",
+  "style": "equation",
+  "sample": 9,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "VasicekJump",
   "style": "words",
   "sample": 0,
   "result": "right",
@@ -380,6 +1220,62 @@
   "task": "VasicekJump",
   "style": "words",
   "sample": 2,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "VasicekJump",
+  "style": "words",
+  "sample": 3,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "VasicekJump",
+  "style": "words",
+  "sample": 4,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "VasicekJump",
+  "style": "words",
+  "sample": 5,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "VasicekJump",
+  "style": "words",
+  "sample": 6,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "VasicekJump",
+  "style": "words",
+  "sample": 7,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "VasicekJump",
+  "style": "words",
+  "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "task": "VasicekJump",
+  "style": "words",
+  "sample": 9,
   "result": "right",
   "why": ""
  }

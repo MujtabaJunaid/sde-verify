@@ -1,0 +1,15 @@
+{
+ "model": "qwen/qwen3.8-27b",
+ "task": "CIR",
+ "style": "words",
+ "sample": 4,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "reasoning_effort": "default",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this model:\nAn interest rate r that gets pulled back towards theta at speed kappa. Its random noise has size xi times the square root of the current rate. The rate should not cause errors if it touches zero.\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 1): n independent paths, 1 state variable(s), in this order: r.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: kappa, theta, xi.\n- Return an array of shape (steps + 1, n, 1) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng, x0, T, steps, params):\n    kappa = params['kappa']\n    theta = params['theta']\n    xi = params['xi']\n    \n    n = x0.shape[0]\n    dt = T / steps\n    \n    # Initialize the output array\n    X = np.zeros((steps + 1, n, 1))\n    X[0] = x0\n    \n    for i in range(1, steps + 1):\n        r_prev = X[i - 1]\n        # Ensure r is non-negative for sqrt\n        r_safe = np.maximum(r_prev, 0.0)\n        # Euler-Maruyama step: dr = kappa*(theta - r)*dt + xi*sqrt(r)*dW\n        dW = rng.standard_normal((n, 1)) * np.sqrt(dt)\n        drift = kappa * (theta - r_prev) * dt\n        diffusion = xi * np.sqrt(r_safe) * dW\n        r_new = r_prev + drift + diffusion\n        # Clip to zero to avoid negative rates causing issues in subsequent steps\n        r_new = np.maximum(r_new, 0.0)\n        X[i] = r_new\n    \n    return X\n```"
+}

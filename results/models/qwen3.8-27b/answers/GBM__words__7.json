@@ -1,0 +1,15 @@
+{
+ "model": "qwen/qwen3.8-27b",
+ "task": "GBM",
+ "style": "words",
+ "sample": 7,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "reasoning_effort": "default",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this model:\nA stock price S. Its expected growth rate is mu per year and its volatility is sigma per year, both proportional to the current price. The average of S after time t must be S0 * exp(mu * t).\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 1): n independent paths, 1 state variable(s), in this order: S.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: mu, sigma.\n- Return an array of shape (steps + 1, n, 1) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng, x0, T, steps, params):\n    mu = params['mu']\n    sigma = params['sigma']\n    \n    n = x0.shape[0]\n    dt = T / steps\n    \n    # Initialize the output array\n    X = np.zeros((steps + 1, n, 1))\n    X[0] = x0\n    \n    # Simulate using Euler-Maruyama method for GBM\n    # dS = mu * S * dt + sigma * S * dW\n    # S_{t+dt} = S_t * (1 + mu * dt + sigma * sqrt(dt) * Z)\n    # This is a standard discretization that converges to GBM\n    \n    for i in range(1, steps + 1):\n        Z = rng.standard_normal((n, 1))\n        X[i] = X[i - 1] * (1 + mu * dt + sigma * np.sqrt(dt) * Z)\n    \n    return X\n```"
+}

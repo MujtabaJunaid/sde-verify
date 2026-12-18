@@ -1,0 +1,15 @@
+{
+ "model": "qwen/qwen3.8-27b",
+ "task": "TwoAsset",
+ "style": "equation",
+ "sample": 4,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "reasoning_effort": "default",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this stochastic differential equation (Ito convention):\ndA = mu A dt + s1 A dW1,  dB = mu B dt + s2 B dW2,  corr(dW1, dW2) = rho\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 2): n independent paths, 2 state variable(s), in this order: A, B.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: mu, s1, s2, rho.\n- Return an array of shape (steps + 1, n, 2) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng, x0, T, steps, params):\n    mu = params['mu']\n    s1 = params['s1']\n    s2 = params['s2']\n    rho = params['rho']\n    \n    n = x0.shape[0]\n    dt = T / steps\n    \n    # Pre-allocate result array\n    result = np.empty((steps + 1, n, 2))\n    result[0] = x0\n    \n    # Current state\n    A = x0[:, 0].copy()\n    B = x0[:, 1].copy()\n    \n    # Correlation matrix for the two Brownian motions\n    # We need to generate correlated normal variables\n    # dW1 and dW2 with correlation rho\n    # Use Cholesky decomposition of the correlation matrix\n    corr_matrix = np.array([[1.0, rho], [rho, 1.0]])\n    L = np.linalg.cholesky(corr_matrix)\n    \n    for i in range(1, steps + 1):\n        # Generate standard normal random numbers for all paths\n        z1 = rng.standard_normal(n)\n        z2 = rng.standard_normal(n)\n        \n        # Apply Cholesky to get correlated normals\n        # [dW1, dW2] = L @ [z1, z2]\n        dW1 = L[0, 0] * z1 + L[0, 1] * z2\n        dW2 = L[1, 0] * z1 + L[1, 1] * z2\n        \n        # Euler-Maruyama scheme for geometric Brownian motion\n        # dA = mu * A * dt + s1 * A * dW1\n        # dB = mu * B * dt + s2 * B * dW2\n        A_new = A * (1 + mu * dt + s1 * dW1)\n        B_new = B * (1 + mu * dt + s2 * dW2)\n        \n        result[i, :, 0] = A_new\n        result[i, :, 1] = B_new\n        \n        A = A_new\n        B = B_new\n    \n    return result\n```"
+}

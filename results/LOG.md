@@ -2,20 +2,46 @@
 
 Newest first. The Ollama runs were on one laptop with 16 GB of memory and no GPU.
 
-## 18 Dec 2026, qwen3.8-27b: first 48 of 160 answers graded
+## 18 Dec 2026, qwen3.8-27b: all 160 answers graded
 
-Same questions and the same 6,000 token limit. Everything else is what Groq sets for this model: temperature
-0.6, top_p 0.95 and default reasoning. 44 are right, 4 are silently wrong and none crashed. It's too early
-to read much into that.
+Same 16 questions, 10 tries each, and the same 6,000 token limit. Everything else is what Groq sets for this
+model: temperature 0.6, top_p 0.95 and default reasoning. 140 are right, 18 are silently wrong and 2 crashed.
+That's 11% silently wrong, and the real rate could be anywhere from about 7% to 17%.
 
-All 4 wrong ones were asked in plain words. Two are Heston, one is Merton and one is the two stocks. They're
-different mistakes from the ones gpt-oss-120b makes. We confirmed them without our checker, see
-`check_qwen_bugs.py`.
+What went wrong in the 18, from reading the code:
 
-Groq often refuses this model. Its free plan allows only 1,000 tokens of output a minute, and it turns a
-question away if the answer might be longer. We checked Groq's own log: every gap was a refusal, and the
-model never ran out of room. So asking again doesn't hide any bad answers. We didn't lower the token limit
-to get around it, because that would cut off the long answers.
+- **Noise not scaled to the time step, 6 times.** More steps means more noise, so the numbers blow up. It
+  happened on five of the eight finance models.
+- **Merton with the wrong growth, 3 times.** Two of them leave out half of sigma squared, the same slip
+  gpt-oss-120b made.
+- **Two stocks with the volatility multiplied in twice, 3 times.** Prices move far too little.
+- **Heston with the wrong noise on the stock, 2 times.** One uses mu where the square root of the variance
+  should be. The other forgets to multiply by the price.
+- **Two stocks with the correlation the wrong way round, once.** gpt-oss-120b made this one 3 times.
+- **Two stocks, once.** It takes off half of sigma squared in a formula that doesn't need it.
+- **CEV, once.** The growth is multiplied by the noise instead of the time step.
+- **CIR, once.** It draws random numbers and then never uses them, so every path is the same.
+
+The 2 that crashed are both the two stocks question. One calls a function that doesn't exist and the other
+mixes up array shapes.
+
+**Words or equations?** 14 of the 18 were asked in plain words and 4 with equations. A gap that big would show up
+by luck about 2 times in 100. But gpt-oss-120b got 4 wrong each way, and we only looked at this after the fact,
+so treat it as a hint.
+
+**Is it worse than gpt-oss-120b?** 18 wrong against 8 looks like it, but we can't be sure. A gap like that shows
+up by luck about 6 times in 100. The two also ran with different settings.
+
+**Second check.** We wrote separate plain simulators and compared the average, the spread and the correlation after a
+year. They agree with our grades on every answer we could compare: 158 from this model and 159 from gpt-oss-120b.
+The ones left out are the 2 that crashed and gpt-oss-120b's CIR answer, which is in `check_more_bugs.py`. Run
+`check_again.py` to see it. `check_qwen_bugs.py` also takes the first four wrong answers and shows that a small
+fix makes them right.
+
+**Refusals.** Groq often refuses this model. Its free plan allows only 1,000 tokens of output a minute, and it
+turns a question away if the answer might be longer. Every gap we looked up in Groq's own log was a refusal, and
+the model never ran out of room. So asking again doesn't hide any bad answers. We didn't lower the token limit to
+get around it, because that would cut off the long answers.
 
 We also asked one Merton question by hand first, to see if the page worked. It isn't counted.
 

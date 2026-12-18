@@ -67,19 +67,22 @@ For big models we used Groq's free playground page. `python llm/groq_page.py scr
 paste into that page, and `python llm/groq_page.py save` stores the answers. You never put an API key in
 a file.
 
-## What we found so far
+## What we found
 
 | Model | Right | Silently wrong | Broken |
 |---|---|---|---|
 | gpt-oss-120b | 152 | 8 | 0 |
-| qwen3.8-27b (still running) | 44 | 4 | 0 |
+| qwen3.8-27b | 140 | 18 | 2 |
 | llama3.2:3b | 0 | 3 | 13 |
 
-The small model mostly writes code that crashes, which is easy to notice. The big ones never crashed, but
-some of their simulators give wrong numbers without any warning. For gpt-oss-120b that's 8 of 160, or 1 in 20.
+The small model mostly writes code that crashes, which is easy to notice. The big ones almost never crash, but
+some of their simulators give wrong numbers without any warning. That's 8 of 160 (5%) for gpt-oss-120b and 18 of
+160 (11%) for qwen3.8-27b.
 
-We ask the big models all 16 questions 10 times each. gpt-oss-120b is done and qwen3.8-27b has 48 of 160 answers
-so far. The small model only got one try per question, so don't compare it with the others too closely. Every
-answer is in [results/models](results/models/README.md), and [results/LOG.md](results/LOG.md) tells you how each run went.
+We asked the big models all 16 questions 10 times each. The small model only got one try per question, so don't
+compare it with the others too closely. The gap between the two big ones could still be luck.
+
+Every answer is in [results/models](results/models/README.md), and [results/LOG.md](results/LOG.md) tells you how
+each run went and which mistakes kept coming back.
 
 The paper plan and notes on related work are in [docs/PLAN.md](docs/PLAN.md).

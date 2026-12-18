@@ -1,0 +1,15 @@
+{
+ "model": "qwen/qwen3.8-27b",
+ "task": "TwoAsset",
+ "style": "words",
+ "sample": 7,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "reasoning_effort": "default",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this model:\nTwo stock prices A and B, both with expected growth rate mu per year. A has volatility s1 and B has volatility s2, proportional to their prices. Their random moves have correlation rho.\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 2): n independent paths, 2 state variable(s), in this order: A, B.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: mu, s1, s2, rho.\n- Return an array of shape (steps + 1, n, 2) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng, x0, T, steps, params):\n    mu = params['mu']\n    s1 = params['s1']\n    s2 = params['s2']\n    rho = params['rho']\n    \n    n = x0.shape[0]\n    dt = T / steps\n    \n    # Build correlation matrix\n    cov = np.array([[s1**2, rho * s1 * s2],\n                    [rho * s1 * s2, s2**2]])\n    \n    # Cholesky decomposition\n    L = np.linalg.cholesky(cov)\n    \n    # Generate all random numbers at once: (steps, n, 2)\n    z = rng.standard_normal((steps, n, 2))\n    \n    # Apply Cholesky to get correlated normals: (steps, n, 2)\n    # z @ L.T gives correlated normals\n    correlated_z = np.einsum('tnd,de->tne', z, L.T)\n    \n    # Drift term: (mu - 0.5 * sigma^2) * dt\n    drift = np.array([mu - 0.5 * s1**2, mu - 0.5 * s2**2])  # shape (2,)\n    drift_term = drift * dt  # shape (2,)\n    \n    # Volatility term: sigma * sqrt(dt) * correlated_z\n    vol = np.array([s1, s2])  # shape (2,)\n    vol_term = vol * np.sqrt(dt)  # shape (2,)\n    \n    # Log returns for each step: (steps, n, 2)\n    log_returns = drift_term[None, None, :] + vol_term[None, None, :] * correlated_z\n    \n    # Cumulative sum along time axis: (steps, n, 2)\n    cum_log_returns = np.cumsum(log_returns, axis=0)\n    \n    # Starting log prices\n    log_x0 = np.log(x0)  # shape (n, 2)\n    \n    # Build the full trajectory: shape (steps + 1, n, 2)\n    # At time 0: x0\n    # At time t: x0 * exp(cum_log_returns[t-1])\n    log_paths = np.empty((steps + 1, n, 2))\n    log_paths[0] = log_x0\n    log_paths[1:] = log_x0[None, :, :] + cum_log_returns\n    \n    # Exponentiate to get prices\n    paths = np.exp(log_paths)\n    \n    return paths\n```"
+}

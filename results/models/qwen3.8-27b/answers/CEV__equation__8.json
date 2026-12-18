@@ -1,0 +1,15 @@
+{
+ "model": "qwen/qwen3.8-27b",
+ "task": "CEV",
+ "style": "equation",
+ "sample": 8,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "reasoning_effort": "default",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this stochastic differential equation (Ito convention):\ndS = mu S dt + sigma S^beta dW\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 1): n independent paths, 1 state variable(s), in this order: S.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: mu, sigma, beta.\n- Return an array of shape (steps + 1, n, 1) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\ndef simulate(rng, x0, T, steps, params):\n    import numpy as np\n    \n    mu = params['mu']\n    sigma = params['sigma']\n    beta = params['beta']\n    \n    dt = T / steps\n    sqrt_dt = np.sqrt(dt)\n    \n    n = x0.shape[0]\n    \n    # Initialize output array\n    S = np.zeros((steps + 1, n, 1))\n    S[0] = x0\n    \n    for i in range(steps):\n        dW = rng.standard_normal((n, 1))\n        S_prev = S[i]\n        # Euler-Maruyama scheme\n        dS = mu * S_prev * dt + sigma * np.power(S_prev, beta) * sqrt_dt * dW\n        S[i + 1] = S_prev + dS\n    \n    return S\n```"
+}

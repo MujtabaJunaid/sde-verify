@@ -10,7 +10,7 @@ can we catch that automatically, without a trusted simulator to compare with?
 ## Why we think it's worth a paper
 
 Code that crashes is easy to spot. Code that runs and gives slightly wrong prices isn't. So far,
-gpt-oss-120b got 8 of 151 simulators wrong this way, in code that looks clean.
+gpt-oss-120b got 8 of 160 simulators wrong this way, in code that looks clean.
 
 Our checker doesn't need the right answer or a second simulator. It runs the code and asks: once you take
 out the drift the model predicts, is what's left pure noise of the right size, with nothing predictable
@@ -51,7 +51,8 @@ handful of searches, not a full review, so don't write "first" in the paper unti
 
 ## Next steps
 
-1. 10 tries per question on two or three strong models. gpt-oss-120b is nearly done.
+1. 10 tries per question on two or three strong models. gpt-oss-120b is done and
+   qwen3.8-27b is running. Those two are the last ones.
 2. A fresh set of planted bugs, written by someone who hasn't seen the checker.
 3. Compare with simple checks people already use, and with asking another AI to review the code.
 4. See if showing the checker's report to the model helps it fix its own code.

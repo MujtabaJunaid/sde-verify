@@ -1,12 +1,13 @@
 """Asks the questions on Groq's playground page, so you don't need an API key in any script.
 
-1. Sign in at console.groq.com, open the playground and pick a model. On the right, use temperature 1,
-   medium reasoning and 6000 max completion tokens. The script stops if the model or the token limit is wrong.
+1. Sign in at console.groq.com, open the playground and pick a model. On the right, set max
+   completion tokens to 6000 and leave the rest as Groq sets it for that model. The script stops if the
+   model or the token limit is wrong.
 2. Run this and paste what it prints into the browser console (F12) on that page:
 
        python llm/groq_page.py script --model openai/gpt-oss-120b --first 0 --last 9
 
-   It asks one question a minute. If Groq says you've hit a limit, it waits ten minutes and tries the
+   It asks one question a minute. If Groq says you've hit a limit, it waits three minutes and tries the
    same question again, so it can run for days. Answers are kept in the browser, so nothing is lost if
    the page reloads. Just paste the script again and it carries on.
 3. To get the answers, open a second Groq tab and paste what this prints. The page turns into
@@ -20,7 +21,9 @@
 
 The text is compressed and carries a fingerprint made on the page. If your copy doesn't match it,
 nothing is saved. If a model finishes without writing any code, we keep that too and it
-counts as broken. We only ask again when Groq itself failed to answer.
+counts as broken. We only ask again when Groq itself failed to answer. If that happens, look at
+window.groqLog: a refusal takes a fraction of a second. If it took many, the model ran out of room and it
+should count as broken.
 """
 import argparse
 import ast
@@ -38,6 +41,7 @@ JS = r"""(async () => {
   const MODEL = __MODEL__, FIRST = __FIRST__, LAST = __LAST__, RULES = __RULES__;
   const TASKS = __TASKS__;
   const STORE = 'sde|' + MODEL;
+  performance.setResourceTimingBufferSize(20000);
   let tick; try { tick = new Worker(URL.createObjectURL(new Blob(['onmessage = e => setTimeout(() => postMessage(e.data[0]), e.data[1])']))); } catch (e) {}
   const waiting = {}; let n = 0;             // a worker's clock keeps going when the tab is in the background
   if (tick) { tick.onmessage = e => { waiting[e.data](); delete waiting[e.data]; }; tick.onerror = () => { tick = null; }; }
@@ -67,12 +71,14 @@ JS = r"""(async () => {
     if (!text().includes('max_completion_tokens=6000') || !text().includes('model="' + MODEL + '"')) throw Error('wrong model or token limit');
     button('Submit').click();
     let last = '', same = 0;                 // done when Groq shows the latency and nothing has changed for 6 seconds
-    for (let s = 0; s < 180; s++) {
+    for (let s = 0; s < 45; s++) {
       await wait(1); const now = code(); same = now === last && /Latency/.test(text()) ? same + 1 : 0; last = now;
       if (same >= 6 && (last || !/rate.?limit|too many requests|try again|quota|overloaded/i.test(text())))
         return last || 'NO CODE\n' + text().slice(0, 3000);
     }
-    log.push(new Date().toLocaleTimeString() + ' no answer: ' + text().replace(q, '').slice(0, 600));
+    // a refusal from Groq takes a fraction of a second, a model that ran out of room takes many
+    const took = performance.getEntriesByType('resource').filter(e => /chat\/completions/.test(e.name)).pop()?.duration;
+    log.push(new Date().toLocaleTimeString() + ' no answer, the request took ' + Math.round(took) + ' ms');
     return null;
   };
   const me = window.groqRun = Math.random();   // pasting the script again replaces the old run
@@ -83,7 +89,7 @@ JS = r"""(async () => {
       say('asking ' + key);
       const answer = await ask(question(t, style));
       if (answer) { localStorage.setItem(STORE, JSON.stringify({...load(), [key]: answer})); say('resting'); await wait(50); }
-      else { say('Groq did not answer, trying again in ten minutes'); await wait(600); }
+      else { say('Groq did not answer, trying again in three minutes'); await wait(180); }
     }
   }
   say('finished');
@@ -100,8 +106,9 @@ SHOW = r"""(async () => {
   document.body.replaceChildren(page); return Object.keys(JSON.parse(raw)).length + ' answers on the page';
 })()"""
 
-OPTIONS = {"where": "Groq playground", "temperature": 1, "top_p": 1, "reasoning_effort": "medium",
-           "max_completion_tokens": 6000}
+# What Groq sets for each model, apart from the token limit, which is ours.
+OPTIONS = {"openai/gpt-oss-120b": {"temperature": 1, "top_p": 1, "reasoning_effort": "medium"},
+           "qwen/qwen3.8-27b": {"temperature": 0.6, "top_p": 0.95, "reasoning_effort": "default"}}
 
 
 def script(model, first, last):
@@ -132,7 +139,7 @@ def save(text, model, folder):
         if not (wrote_code and complete(code)):
             print(f"{task} {style} {i}: saved, but it isn't working Python. Have a look at it.")
         (out / f"{task}__{style}__{i}.json").write_text(json.dumps({
-            "model": model, "task": task, "style": style, "sample": int(i), "options": OPTIONS,
+            "model": model, "task": task, "style": style, "sample": int(i), "options": {"where": "Groq playground", **OPTIONS[model], "max_completion_tokens": 6000},
             "prompt": prompt(task, style), "answer": f"```python\n{code}\n```" if wrote_code else code}, indent=1), encoding="utf-8")
     print(f"Saved {len(answers)} answers to {out}.")
 

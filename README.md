@@ -71,14 +71,15 @@ a file.
 
 | Model | Right | Silently wrong | Broken |
 |---|---|---|---|
-| gpt-oss-120b | 143 | 8 | 0 |
+| gpt-oss-120b | 152 | 8 | 0 |
+| qwen3.8-27b (still running) | 44 | 4 | 0 |
 | llama3.2:3b | 0 | 3 | 13 |
 
-The small model mostly writes code that crashes, which is easy to notice. The big one never crashed, but
-8 of its 151 simulators give wrong numbers without any warning. That's about 1 in 19.
+The small model mostly writes code that crashes, which is easy to notice. The big ones never crashed, but
+some of their simulators give wrong numbers without any warning. For gpt-oss-120b that's 8 of 160, or 1 in 20.
 
-The big model's run is almost finished: we're asking all 16 questions 10 times each, and 9 answers are left. The small model only got
-one try per question, so don't compare the two too closely. Every answer is in
-[results/models](results/models/README.md), and [results/LOG.md](results/LOG.md) tells you how each run went.
+We ask the big models all 16 questions 10 times each. gpt-oss-120b is done and qwen3.8-27b has 48 of 160 answers
+so far. The small model only got one try per question, so don't compare it with the others too closely. Every
+answer is in [results/models](results/models/README.md), and [results/LOG.md](results/LOG.md) tells you how each run went.
 
 The paper plan and notes on related work are in [docs/PLAN.md](docs/PLAN.md).

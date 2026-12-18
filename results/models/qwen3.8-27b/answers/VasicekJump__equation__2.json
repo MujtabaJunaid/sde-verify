@@ -1,0 +1,15 @@
+{
+ "model": "qwen/qwen3.8-27b",
+ "task": "VasicekJump",
+ "style": "equation",
+ "sample": 2,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "reasoning_effort": "default",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this stochastic differential equation (Ito convention):\ndx = kappa (theta - x) dt + sigma dW + Z dN,  N is Poisson with intensity lam per year, Z is Normal with mean m and standard deviation delta\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 1): n independent paths, 1 state variable(s), in this order: x.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: kappa, theta, sigma, lam, m, delta.\n- Return an array of shape (steps + 1, n, 1) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng, x0, T, steps, params):\n    kappa = params['kappa']\n    theta = params['theta']\n    sigma = params['sigma']\n    lam = params['lam']\n    m = params['m']\n    delta = params['delta']\n    \n    n = x0.shape[0]\n    dt = T / steps\n    \n    # Preallocate\n    X = np.zeros((steps + 1, n, 1))\n    X[0] = x0\n    \n    for i in range(steps):\n        # Brownian increment\n        dW = rng.standard_normal((n, 1)) * np.sqrt(dt)\n        \n        # Poisson jumps: number of jumps in dt\n        N = rng.poisson(lam * dt, size=(n, 1))\n        \n        # Jump sizes: for each path, sum of N normal(m, delta) variables\n        # We need to generate the sum of N_i normal variables for each path\n        # Use the fact that sum of N normal(m, delta) is Normal(N*m, sqrt(N)*delta)\n        # But N is random per path. We can generate:\n        # For paths with N=0, jump=0\n        # For paths with N>0, jump = N*m + sqrt(N)*delta * Z where Z~N(0,1)\n        \n        # Generate standard normals for the jump size\n        Z_std = rng.standard_normal((n, 1))\n        \n        # Compute jump contribution\n        # jump = N * m + sqrt(N) * delta * Z_std\n        sqrt_N = np.sqrt(N)\n        jump = N * m + sqrt_N * delta * Z_std\n        \n        # Euler-Maruyama step\n        drift = kappa * (theta - X[i])\n        X[i + 1] = X[i] + drift * dt + sigma * dW + jump\n    \n    return X\n```"
+}

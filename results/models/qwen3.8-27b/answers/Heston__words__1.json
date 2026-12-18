@@ -1,0 +1,15 @@
+{
+ "model": "qwen/qwen3.8-27b",
+ "task": "Heston",
+ "style": "words",
+ "sample": 1,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "reasoning_effort": "default",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this model:\nA stock price S with expected growth rate mu and a random variance v. The stock's volatility is the square root of v. The variance gets pulled back towards theta at speed kappa, and its own noise has size xi times the square root of v. The noise driving the stock and the noise driving the variance have correlation rho.\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 2): n independent paths, 2 state variable(s), in this order: S, v.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: mu, kappa, theta, xi, rho.\n- Return an array of shape (steps + 1, n, 2) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng, x0, T, steps, params):\n    mu = params['mu']\n    kappa = params['kappa']\n    theta = params['theta']\n    xi = params['xi']\n    rho = params['rho']\n    \n    n = x0.shape[0]\n    dt = T / steps\n    \n    # Pre-allocate result array\n    result = np.zeros((steps + 1, n, 2))\n    result[0] = x0\n    \n    # Cholesky decomposition for correlated normal variables\n    # We need two correlated standard normals: Z1 for stock, Z2 for variance\n    # Covariance matrix: [[1, rho], [rho, 1]]\n    # Cholesky: L = [[1, 0], [rho, sqrt(1 - rho^2)]]\n    L11 = 1.0\n    L21 = rho\n    L22 = np.sqrt(1.0 - rho * rho)\n    \n    for t in range(steps):\n        S = result[t, :, 0]\n        v = result[t, :, 1]\n        \n        # Ensure v is positive for sqrt\n        v_safe = np.maximum(v, 1e-12)\n        \n        # Generate correlated standard normals\n        Z1 = rng.standard_normal(n)\n        Z2 = rng.standard_normal(n)\n        \n        # Correlated normals\n        dS_noise = Z1\n        dv_noise = L21 * Z1 + L22 * Z2\n        \n        # Euler-Maruyama scheme\n        # dS = mu * S * dt + sqrt(v) * S * dW1\n        # dv = kappa * (theta - v) * dt + xi * sqrt(v) * dW2\n        dS = mu * S * np.sqrt(dt) * dS_noise\n        dv = kappa * (theta - v) * dt + xi * np.sqrt(v_safe) * np.sqrt(dt) * dv_noise\n        \n        S_next = S + dS\n        v_next = v + dv\n        \n        # Ensure v_next stays positive (reflecting or clipping)\n        v_next = np.maximum(v_next, 1e-12)\n        \n        result[t + 1, :, 0] = S_next\n        result[t + 1, :, 1] = v_next\n    \n    return result\n```"
+}

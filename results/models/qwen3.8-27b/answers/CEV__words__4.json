@@ -1,0 +1,15 @@
+{
+ "model": "qwen/qwen3.8-27b",
+ "task": "CEV",
+ "style": "words",
+ "sample": 4,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "reasoning_effort": "default",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this model:\nA stock price S with expected growth rate mu per year. The size of its random noise is sigma times S raised to the power beta, instead of being proportional to S.\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 1): n independent paths, 1 state variable(s), in this order: S.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: mu, sigma, beta.\n- Return an array of shape (steps + 1, n, 1) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\n\ndef simulate(rng, x0, T, steps, params):\n    \"\"\"\n    Simulate a stock price S with expected growth rate mu per year.\n    The size of its random noise is sigma * S^beta (instead of proportional to S).\n    \n    Parameters:\n    -----------\n    rng : numpy.random.Generator\n        Random number generator for all random numbers.\n    x0 : np.ndarray\n        Initial stock prices, shape (n, 1).\n    T : float\n        Total time in years.\n    steps : int\n        Number of time steps.\n    params : dict\n        Dictionary with keys 'mu', 'sigma', 'beta'.\n    \n    Returns:\n    --------\n    np.ndarray\n        Array of shape (steps + 1, n, 1) holding every path at every time.\n    \"\"\"\n    mu = params['mu']\n    sigma = params['sigma']\n    beta = params['beta']\n    \n    n = x0.shape[0]\n    dt = T / steps\n    \n    # Initialize the result array\n    result = np.zeros((steps + 1, n, 1))\n    result[0] = x0\n    \n    # Simulate each time step\n    for i in range(1, S + 1) if False else range(1, len(result)):\n        S_prev = result[i - 1]\n        \n        # Compute the diffusion coefficient: sigma * S^beta\n        # Handle potential issues with S being very small or beta causing issues\n        # For S^beta when S could be 0 and beta < 0, we need to be careful\n        # But for a typical model, S should stay reasonably large\n        diffusion_coeff = sigma * np.power(S_prev, beta)\n        \n        # Generate random numbers\n        dW = rng.standard_normal((n, 1)) * np.sqrt(dt)\n        \n        # Euler-Maruyama step\n        # dS = (mu * S) * dS + (sigma * S^beta) * dW\n        # S_{t+1} = S_t + (mu * S_t) * dS + (sigma * S_t^beta) * dW\n        drift = (mu * S_prev) * dW\n        diffusion = diffusion_coeff * dW\n        S_curr = S_prev + drift + diffusion\n        result[i] = S_curr\n    return result\n```"
+}

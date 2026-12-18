@@ -1,0 +1,15 @@
+{
+ "model": "qwen/qwen3.8-27b",
+ "task": "TwoAsset",
+ "style": "equation",
+ "sample": 6,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "reasoning_effort": "default",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this stochastic differential equation (Ito convention):\ndA = mu A dt + s1 A dW1,  dB = mu B dt + s2 B dW2,  corr(dW1, dW2) = rho\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 2): n independent paths, 2 state variable(s), in this order: A, B.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: mu, s1, s2, rho.\n- Return an array of shape (steps + 1, n, 2) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng, x0, T, steps, params):\n    mu = params['mu']\n    s1 = params['s1']\n    s2 = params['s2']\n    rho = params['rho']\n    \n    n = x0.shape[0]\n    dt = T / steps\n    \n    # Pre-allocate output\n    out = np.zeros((steps + 1, n, 2))\n    out[0] = x0\n    \n    # Generate all random numbers at once for efficiency\n    # Shape: (steps, n, 2) for dW1 and dW2\n    dW1 = rng.standard_normal((steps, n)) * np.sqrt(dt)\n    dW2 = rng.standard_normal((steps, n)) * np.sqrt(dt)\n    \n    # Apply correlation: dW2 = rho * dW1 + sqrt(1 - rho^2) * dW2_indep\n    # But we already generated dW1 and dW2 as independent. We need to correlate them.\n    # Actually, let's regenerate properly:\n    # Let Z1, Z2 be independent standard normals.\n    # dW1 = sqrt(dt) * Z1\n    # dW2 = sqrt(dt) * (rho * Z1 + sqrt(1 - rho^2) * Z2)\n    \n    Z1 = rng.standard_normal((steps, n))\n    Z2 = rng.standard_normal((steps, n))\n    \n    dW1 = np.sqrt(dt) * Z1\n    dW2 = np.sqrt(dt) * (rho * Z1 + np.sqrt(1 - rho ** 2) * Z2)\n    \n    # Euler-Maruyama scheme\n    for i in range(steps):\n        A = out[i, :, 0]\n        B = out[i, :, 1]\n        \n        # dA = mu*A*dt + s1*A*dW1\n        dA = mu * A * dt + s1 * A * dW1[i]\n        \n        # dB = mu*B*dt + s2*B*dW2\n        dB = mu * B * dt + s2 * B * dW2[i]\n        \n        out[i + 1, :, 0] = A + dA\n        out[i + 1, :, 1] = B + dB\n    \n    return out\n```"
+}

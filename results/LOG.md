@@ -2,11 +2,28 @@
 
 Newest first. The Ollama runs were on one laptop with 16 GB of memory and no GPU.
 
-## 17 Dec 2026, gpt-oss-120b: 151 answers graded, 9 to go
+## 18 Dec 2026, qwen3.8-27b: first 48 of 160 answers graded
 
-We're asking all 16 questions 10 times each, with the same settings as before. So far 143 are right, 8 are
-silently wrong and none crashed. That's 5.3% wrong. With this many answers the real rate could be anywhere
-from about 3% to 10%.
+Same questions and the same 6,000 token limit. Everything else is what Groq sets for this model: temperature
+0.6, top_p 0.95 and default reasoning. 44 are right, 4 are silently wrong and none crashed. It's too early
+to read much into that.
+
+All 4 wrong ones were asked in plain words. Two are Heston, one is Merton and one is the two stocks. They're
+different mistakes from the ones gpt-oss-120b makes. We confirmed them without our checker, see
+`check_qwen_bugs.py`.
+
+Groq often refuses this model. Its free plan allows only 1,000 tokens of output a minute, and it turns a
+question away if the answer might be longer. We checked Groq's own log: every gap was a refusal, and the
+model never ran out of room. So asking again doesn't hide any bad answers. We didn't lower the token limit
+to get around it, because that would cut off the long answers.
+
+We also asked one Merton question by hand first, to see if the page worked. It isn't counted.
+
+## 17 Dec 2026, gpt-oss-120b: all 160 answers graded
+
+We asked all 16 questions 10 times each, with the same settings as before. 152 are right, 8 are silently
+wrong and none crashed. That's 5% wrong. With this many answers the real rate could be anywhere from about
+3% to 10%.
 
 Equations or plain words made no difference: 4 wrong each.
 

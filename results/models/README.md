@@ -2,8 +2,9 @@
 
 | Model | Answers | Right | Silently wrong | Broken |
 |---|---|---|---|---|
-| openai/gpt-oss-120b | 151 | 143 | 8 | 0 |
+| openai/gpt-oss-120b | 160 | 152 | 8 | 0 |
 | llama3.2:3b | 16 | 0 | 3 | 13 |
+| qwen/qwen3.8-27b | 48 | 44 | 4 | 0 |
 
 Right means our checker found nothing wrong. Silently wrong means the code runs but doesn't follow the
 model. Broken means it crashes, returns the wrong shape or gives invalid numbers.
@@ -23,6 +24,8 @@ Each model's folder has every answer word for word. This page is written by `pyt
 | CEV | equation | right |  |
 | CEV | equation | right |  |
 | CEV | equation | right |  |
+| CEV | equation | right |  |
+| CEV | words | right |  |
 | CEV | words | right |  |
 | CEV | words | right |  |
 | CEV | words | right |  |
@@ -91,6 +94,7 @@ Each model's folder has every answer word for word. This page is written by `pyt
 | Heston | words | right |  |
 | Heston | words | right |  |
 | Heston | words | right |  |
+| Heston | words | right |  |
 | Merton | equation | right |  |
 | Merton | equation | silently wrong | path drift S from [1.5]: got 0.109, expected 0; path drift S from [1.0]: got 0.107, expected 0; local dS at [1.5]: got 0.225, expected 0.15 |
 | Merton | equation | right |  |
@@ -100,6 +104,8 @@ Each model's folder has every answer word for word. This page is written by `pyt
 | Merton | equation | right |  |
 | Merton | equation | right |  |
 | Merton | equation | right |  |
+| Merton | equation | right |  |
+| Merton | words | right |  |
 | Merton | words | right |  |
 | Merton | words | right |  |
 | Merton | words | right |  |
@@ -138,6 +144,7 @@ Each model's folder has every answer word for word. This page is written by `pyt
 | TwoAsset | equation | right |  |
 | TwoAsset | equation | right |  |
 | TwoAsset | equation | right |  |
+| TwoAsset | equation | right |  |
 | TwoAsset | words | right |  |
 | TwoAsset | words | right |  |
 | TwoAsset | words | right |  |
@@ -147,6 +154,7 @@ Each model's folder has every answer word for word. This page is written by `pyt
 | TwoAsset | words | right |  |
 | TwoAsset | words | right |  |
 | TwoAsset | words | right |  |
+| TwoAsset | words | right |  |
 | VasicekJump | equation | right |  |
 | VasicekJump | equation | right |  |
 | VasicekJump | equation | right |  |
@@ -156,6 +164,8 @@ Each model's folder has every answer word for word. This page is written by `pyt
 | VasicekJump | equation | right |  |
 | VasicekJump | equation | right |  |
 | VasicekJump | equation | right |  |
+| VasicekJump | equation | right |  |
+| VasicekJump | words | right |  |
 | VasicekJump | words | right |  |
 | VasicekJump | words | right |  |
 | VasicekJump | words | right |  |
@@ -186,3 +196,56 @@ Each model's folder has every answer word for word. This page is written by `pyt
 | TwoAsset | words | broken | IndexError: index 2 is out of bounds for axis 0 with size 2 |
 | VasicekJump | equation | broken | ValueError: could not broadcast input array from shape (500,8) into shape (500,1) |
 | VasicekJump | words | broken | AttributeError: 'float' object has no attribute 'sum' |
+
+## qwen/qwen3.8-27b
+
+| Task | Asked with | Result | What the checker saw |
+|---|---|---|---|
+| CEV | equation | right |  |
+| CEV | equation | right |  |
+| CEV | equation | right |  |
+| CEV | words | right |  |
+| CEV | words | right |  |
+| CEV | words | right |  |
+| CIR | equation | right |  |
+| CIR | equation | right |  |
+| CIR | equation | right |  |
+| CIR | words | right |  |
+| CIR | words | right |  |
+| CIR | words | right |  |
+| GBM | equation | right |  |
+| GBM | equation | right |  |
+| GBM | equation | right |  |
+| GBM | words | right |  |
+| GBM | words | right |  |
+| GBM | words | right |  |
+| Heston | equation | right |  |
+| Heston | equation | right |  |
+| Heston | equation | right |  |
+| Heston | words | silently wrong | path cov v,v from [1.2999999523162842, 0.4000000059604645]: got 57.9, expected 0; path cov v,v from [1.0, 0.25]: got 55.4, expected 0; local dv*dv at [1.0, 0.25 |
+| Heston | words | silently wrong | path cov S,S from [1.2999999523162842, 0.4000000059604645]: got -0.969, expected 0; path cov S,S from [1.0, 0.25]: got -0.961, expected 0; local dS*dS at [1.299 |
+| Heston | words | right |  |
+| Merton | equation | right |  |
+| Merton | equation | right |  |
+| Merton | equation | right |  |
+| Merton | words | right |  |
+| Merton | words | silently wrong | path drift S from [1.5]: got 0.455, expected 0; path drift S from [1.0]: got 0.453, expected 0; local dS at [1.5]: got 0.445, expected 0.15 |
+| Merton | words | right |  |
+| OU | equation | right |  |
+| OU | equation | right |  |
+| OU | equation | right |  |
+| OU | words | right |  |
+| OU | words | right |  |
+| OU | words | right |  |
+| TwoAsset | equation | right |  |
+| TwoAsset | equation | right |  |
+| TwoAsset | equation | right |  |
+| TwoAsset | words | silently wrong | path cov A,A from [1.0, 1.0]: got -0.91, expected 0; path cov A,A from [1.399999976158142, 0.800000011920929]: got -0.91, expected 0; path cov A,B from [1.39999 |
+| TwoAsset | words | right |  |
+| TwoAsset | words | right |  |
+| VasicekJump | equation | right |  |
+| VasicekJump | equation | right |  |
+| VasicekJump | equation | right |  |
+| VasicekJump | words | right |  |
+| VasicekJump | words | right |  |
+| VasicekJump | words | right |  |

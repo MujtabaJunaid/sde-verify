@@ -1,0 +1,16 @@
+Heston, words, try 0. Spread of the final price. It shouldn't depend on the number of steps
+    16 steps: 1.35   fixed: 0.318
+    64 steps: 1.6e+09   fixed: 0.32
+   256 steps: 2.67e+102   fixed: 0.321
+Heston, words, try 1. Spread of the final price
+    16 steps: 0.1   fixed: 0.318
+    64 steps: 0.1   fixed: 0.32
+   256 steps: 0.1   fixed: 0.321
+Merton, words, try 1. Average final price should be 1.105
+    16 steps: 1.484   fixed: 1.107
+    64 steps: 1.483   fixed: 1.106
+   256 steps: 1.482   fixed: 1.105
+Two stocks, words, try 0. Should be: vol A 0.30, vol B 0.50, correlation 0.60
+    16 steps: vol A 0.09, vol B 0.25, correlation 0.60   fixed: vol A 0.30, vol B 0.51, correlation 0.60
+    64 steps: vol A 0.09, vol B 0.25, correlation 0.60   fixed: vol A 0.30, vol B 0.50, correlation 0.60
+   256 steps: vol A 0.09, vol B 0.25, correlation 0.60   fixed: vol A 0.30, vol B 0.50, correlation 0.60

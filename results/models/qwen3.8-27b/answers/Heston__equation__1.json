@@ -1,0 +1,15 @@
+{
+ "model": "qwen/qwen3.8-27b",
+ "task": "Heston",
+ "style": "equation",
+ "sample": 1,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "reasoning_effort": "default",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this stochastic differential equation (Ito convention):\ndS = mu S dt + sqrt(v) S dW1,  dv = kappa (theta - v) dt + xi sqrt(v) dW2,  corr(dW1, dW2) = rho\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 2): n independent paths, 2 state variable(s), in this order: S, v.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: mu, kappa, theta, xi, rho.\n- Return an array of shape (steps + 1, n, 2) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng, x0, T, steps, params):\n    mu = params['mu']\n    kappa = params['kappa']\n    theta = params['theta']\n    xi = params['xi']\n    rho = params['rho']\n    \n    n = x0.shape[0]\n    dt = T / steps\n    \n    # Pre-allocate result array\n    result = np.zeros((steps + 1, n, 2))\n    result[0] = x0\n    \n    # Correlation matrix for the two Brownian motions\n    # corr(dW1, dW2) = rho\n    # We need to generate correlated normals:\n    # Z1 ~ N(0,1), Z2 = rho * Z1 + sqrt(1 - rho^2) * Z2_indep\n    \n    for i in range(steps):\n        S = result[i, :, 0]\n        v = result[i, :, 1]\n        \n        # Generate independent standard normals\n        Z1 = rng.standard_normal(n)\n        Z2_indep = rng.standard_normal(n)\n        \n        # Create correlated normals\n        Z2 = rho * Z1 + np.sqrt(1.0 - rho * rho) * Z2_indep\n        \n        # Ensure v is positive for sqrt (clip to small positive value if needed)\n        v_safe = np.maximum(v, 1e-12)\n        sqrt_v = np.sqrt(v_safe)\n        \n        # Euler-Maruyama scheme\n        dS = mu * S * dt + np.sqrt(v_safe) * S * np.sqrt(dt) * Z1\n        dv = kappa * (theta - v) * dt + xi * sqrt_v * np.sqrt(dt) * Z2\n        \n        S_new = S + dS\n        v_new = v + dv\n        \n        # Keep v positive\n        v_new = np.maximum(v_new, 1e-12)\n        \n        result[i + 1, :, 0] = S_new\n        result[i + 1, :, 1] = v_new\n    \n    return result\n```"
+}

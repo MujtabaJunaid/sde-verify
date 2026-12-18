@@ -74,6 +74,14 @@
  {
   "model": "openai/gpt-oss-120b",
   "task": "CEV",
+  "style": "equation",
+  "sample": 9,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CEV",
   "style": "words",
   "sample": 0,
   "result": "right",
@@ -140,6 +148,14 @@
   "task": "CEV",
   "style": "words",
   "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "CEV",
+  "style": "words",
+  "sample": 9,
   "result": "right",
   "why": ""
  },
@@ -617,6 +633,14 @@
  },
  {
   "model": "openai/gpt-oss-120b",
+  "task": "Heston",
+  "style": "words",
+  "sample": 9,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
   "task": "Merton",
   "style": "equation",
   "sample": 0,
@@ -690,6 +714,14 @@
  {
   "model": "openai/gpt-oss-120b",
   "task": "Merton",
+  "style": "equation",
+  "sample": 9,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Merton",
   "style": "words",
   "sample": 0,
   "result": "right",
@@ -756,6 +788,14 @@
   "task": "Merton",
   "style": "words",
   "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "Merton",
+  "style": "words",
+  "sample": 9,
   "result": "right",
   "why": ""
  },
@@ -994,6 +1034,14 @@
  {
   "model": "openai/gpt-oss-120b",
   "task": "TwoAsset",
+  "style": "equation",
+  "sample": 9,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "TwoAsset",
   "style": "words",
   "sample": 0,
   "result": "right",
@@ -1065,6 +1113,14 @@
  },
  {
   "model": "openai/gpt-oss-120b",
+  "task": "TwoAsset",
+  "style": "words",
+  "sample": 9,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
   "task": "VasicekJump",
   "style": "equation",
   "sample": 0,
@@ -1138,6 +1194,14 @@
  {
   "model": "openai/gpt-oss-120b",
   "task": "VasicekJump",
+  "style": "equation",
+  "sample": 9,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "VasicekJump",
   "style": "words",
   "sample": 0,
   "result": "right",
@@ -1204,6 +1268,14 @@
   "task": "VasicekJump",
   "style": "words",
   "sample": 8,
+  "result": "right",
+  "why": ""
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "task": "VasicekJump",
+  "style": "words",
+  "sample": 9,
   "result": "right",
   "why": ""
  }

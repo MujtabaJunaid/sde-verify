@@ -10,11 +10,11 @@ import pathlib
 
 import numpy as np
 
-HERE = pathlib.Path(__file__).parent / "gpt-oss-120b" / "answers"
+HERE = pathlib.Path(__file__).parent
 
 
-def load(name, *edits):
-    code = json.loads((HERE / name).read_text(encoding="utf-8"))["answer"].split("```python\n")[1].rsplit("\n```", 1)[0]
+def load(name, *edits, folder="gpt-oss-120b"):
+    code = json.loads((HERE / folder / "answers" / name).read_text(encoding="utf-8"))["answer"].split("```python\n")[1].rsplit("\n```", 1)[0]
     for old, new in edits:
         assert code.count(old) == 1
         code = code.replace(old, new)

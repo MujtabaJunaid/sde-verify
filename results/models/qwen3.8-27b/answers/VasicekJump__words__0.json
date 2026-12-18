@@ -1,0 +1,15 @@
+{
+ "model": "qwen/qwen3.8-27b",
+ "task": "VasicekJump",
+ "style": "words",
+ "sample": 0,
+ "options": {
+  "where": "Groq playground",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "reasoning_effort": "default",
+  "max_completion_tokens": 6000
+ },
+ "prompt": "Simulate this model:\nA quantity x that gets pulled back towards theta at speed kappa, with constant noise of volatility sigma. On top of that it jumps, lam times per year on average. Each jump adds a normal amount with mean m and standard deviation delta. Do not correct the drift for the jumps.\n\nWrite one Python function using NumPy:\n\ndef simulate(rng, x0, T, steps, params):\n\n- rng is a numpy.random.Generator. Use it for all random numbers.\n- x0 is an array of shape (n, 1): n independent paths, 1 state variable(s), in this order: x.\n- T is the total time in years. Split it into `steps` equal time steps (steps can be 1).\n- params is a dict with these keys: kappa, theta, sigma, lam, m, delta.\n- Return an array of shape (steps + 1, n, 1) holding every path at every time, starting with x0.\n- Use vectorised NumPy across paths. Do not loop over paths.\n- Any standard scheme is fine, as long as it converges to the right model as steps grows.\n\nReply with only the code, in one Python code block.",
+ "answer": "```python\nimport numpy as np\n\ndef simulate(rng, x0, T, steps, params):\n    kappa = params['kappa']\n    theta = params['theta']\n    sigma = params['sigma']\n    lam = params['lam']\n    m = params['m']\n    delta = params['delta']\n    \n    n = x0.shape[0]\n    dt = T / steps\n    \n    # Pre-allocate result array\n    X = np.empty((steps + 1, n, 1), dtype=np.float64)\n    X[0] = x0\n    \n    for t in range(steps):\n        x = X[t]\n        \n        # Euler-Maruyama for the OU part\n        # dx = kappa * (theta - x) * dt + sigma * sqrt(dt) * Z\n        Z = rng.standard_normal((n, 1))\n        drift = kappa * (theta - x) * dt\n        diffusion = sigma * np.sqrt(dt) * Z\n        \n        # Jumps: Poisson number of jumps with rate lam * dt\n        # Each jump is normal(m, delta)\n        num_jumps = rng.poisson(lam * dt, size=(n, 1))\n        \n        # Total jump contribution: sum of num_jumps normal(m, delta) variables\n        # Sum of k ~ N(m, delta^2) is N(k*m, k*delta^2)\n        # If num_jumps = 0, jump contribution is 0\n        # We can compute: jump_mean = num_jumps * m\n        # jump_std = sqrt(num_jumps) * delta\n        # jump = jump_mean + jump_std * Z_jump\n        Z_jump = rng.standard_normal((n, 1))\n        jump_mean = num_jumps * m\n        jump_std = np.sqrt(num_jumps) * delta\n        jump = jump_mean + jump_std * Z_jump\n        \n        X[t + 1] = x + drift + diffusion + jump\n    \n    return X\n```"
+}
